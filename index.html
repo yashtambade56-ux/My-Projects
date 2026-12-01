@@ -1557,6 +1557,7 @@ const DOC_TYPES = [
   { key: 'ppt',         label: '📊 Presentation (PPT)' },
   { key: 'report',      label: '📃 Report' },
   { key: 'video',       label: '🎬 Video' },
+  { key: 'documentation', label: '📖 Documentation' },
 ];
 
 // Renders only the buttons for doc types that have a real (non-empty)
@@ -1609,9 +1610,8 @@ function openModal(r) {
   // projects only, and only shown at all when at least one doc file
   // has actually been added for this repo.
   currentModalDocs = r.docs || {};
-  const isHackathon = (r.category || []).includes('hackathons');
   const availableDocsCount = renderDocsMenu(currentModalDocs);
-  document.getElementById('modalDocsDropdown').style.display = (isHackathon && availableDocsCount > 0) ? '' : 'none';
+  document.getElementById('modalDocsDropdown').style.display = (availableDocsCount > 0) ? '' : 'none';
   document.getElementById('docsMenu').classList.remove('open');
 
   document.getElementById('modalOverlay').classList.add('open');
