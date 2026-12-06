@@ -811,6 +811,69 @@ img.loaded ~ .img-skeleton { opacity: 0; visibility: hidden; }
   font-weight: 600;
 }
 
+/* ═══════════ COMMIT ACTIVITY SECTION (GitHub-style green) ═══════════ */
+.cg-section { margin-top: 10px; }
+.cg-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px; }
+.cg-title { font-size:15px; font-weight:700; color:#fff; }
+.cg-sub { font-size:11px; color:var(--tm); margin-top:2px; }
+.cg-timeline { display:flex; align-items:center; gap:8px; }
+.cg-tl-lbl { font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; color:var(--tm); }
+.cg-year-btn {
+  background:#1f1f1f; color:var(--ts); border:1px solid var(--border); border-radius:20px;
+  padding:6px 14px; font:600 12px 'Inter',sans-serif; cursor:pointer;
+  transition: background .3s cubic-bezier(.22,1,.36,1), color .3s ease, border-color .3s ease, transform .3s cubic-bezier(.22,1,.36,1);
+}
+.cg-year-btn:hover { color:#fff; border-color:#3a3a3a; transform:translateY(-1px); }
+.cg-year-btn.active { background:linear-gradient(135deg,var(--accent),#7c0710); color:#fff; border-color:transparent; box-shadow:0 0 0 3px rgba(165,10,20,.2); }
+
+.cg-stats { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+.cg-stat { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+.cg-stat-val { font-size:22px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
+.cg-stat-lbl { font-size:10px; color:var(--tm); text-transform:uppercase; letter-spacing:.8px; margin-top:2px; }
+
+.cg-card { background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:14px 16px 12px; margin-bottom:14px; opacity:0; transform:translateY(14px); }
+.cg-card.in { animation: cgCardIn .6s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes cgCardIn { to { opacity:1; transform:translateY(0); } }
+.cg-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.cg-user { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:#fff; text-decoration:none; }
+.cg-user small { color:var(--tm); font-weight:500; font-size:11px; }
+.cg-total { font-size:12px; color:var(--ts); }
+.cg-total b { color:#fff; font-variant-numeric:tabular-nums; }
+
+.cg-scroll { overflow-x:auto; padding-bottom:6px; }
+.cg-scroll::-webkit-scrollbar { height:4px; }
+.cg-scroll::-webkit-scrollbar-thumb { background:#333; border-radius:2px; }
+.cg-wrap { display:flex; gap:6px; width:max-content; }
+.cg-days { display:grid; grid-template-rows:repeat(7,12px); gap:3px; padding-top:18px; font-size:9px; color:var(--tm); }
+.cg-days span { line-height:12px; }
+.cg-graph { position:relative; padding-top:18px; }
+.cg-months { position:absolute; top:0; left:0; height:14px; width:100%; }
+.cg-months span { position:absolute; top:0; font-size:9px; color:var(--tm); }
+.cg-grid { display:grid; grid-template-rows:repeat(7,12px); grid-auto-flow:column; grid-auto-columns:12px; gap:3px; }
+.cg-cell { width:12px; height:12px; border-radius:3px; opacity:0; transform:scale(.2); }
+.cg-cell.empty { visibility:hidden; }
+.cg-grid.play .cg-cell { animation: cgCell .5s cubic-bezier(.22,1,.36,1) forwards; animation-delay: calc(var(--c) * 16ms + var(--r) * 9ms); }
+@keyframes cgCell { 60% { transform:scale(1.25); } 100% { opacity:1; transform:scale(1); } }
+
+/* GitHub default greens: light = fewer commits, dark = more commits, no colour = no commits */
+.cg-cell.l0 { background:transparent; box-shadow:inset 0 0 0 1px #2a2a2a; }
+.cg-cell.l1 { background:#9be9a8; }
+.cg-cell.l2 { background:#40c463; }
+.cg-cell.l3 { background:#30a14e; }
+.cg-cell.l4 { background:#216e39; }
+.cg-cell.future { background:transparent; box-shadow:inset 0 0 0 1px #222; }
+.cg-grid.play .cg-cell.future { animation-name: cgCellFuture; }
+@keyframes cgCellFuture { to { opacity:.5; transform:scale(1); } }
+.cg-cell:not(.empty):hover { outline:1px solid #fff; outline-offset:1px; }
+
+.cg-legend { display:flex; align-items:center; justify-content:flex-end; gap:4px; font-size:10px; color:var(--tm); margin-top:6px; }
+.cg-legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+.cg-msg { font-size:12px; color:var(--ts); padding:18px 4px; }
+.cg-msg button { margin-left:8px; background:var(--accent); color:#fff; border:none; border-radius:4px; padding:5px 12px; font:600 11px 'Inter',sans-serif; cursor:pointer; }
+.cg-skel { height:110px; border-radius:6px; background:linear-gradient(100deg,rgba(255,255,255,.03) 25%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.03) 65%); background-size:200% 100%; animation:imgShimmer 1.4s ease-in-out infinite; }
+.cg-tip { position:fixed; z-index:400; pointer-events:none; background:#2a2a2a; border:1px solid #3a3a3a; color:#fff; font-size:11px; padding:5px 9px; border-radius:5px; opacity:0; transition:opacity .12s; white-space:nowrap; }
+.cg-tip.show { opacity:1; }
+
 </style>
 <style>
 /* Startup loader styles */
@@ -970,6 +1033,23 @@ img.loaded ~ .img-skeleton { opacity: 0; visibility: hidden; }
       </div>
 
       <div id="skillsList"></div>
+
+      <!-- NEW: COMMIT ACTIVITY (last section) -->
+      <div class="cg-section" id="commitSection">
+        <div class="section-divider"><span>My Commit Activity</span></div>
+        <div class="cg-head">
+          <div>
+            <div class="cg-title">GitHub Contributions</div>
+            <div class="cg-sub">Both accounts · @yashtambade56-ux + @Yashhh710</div>
+          </div>
+          <div class="cg-timeline">
+            <span class="cg-tl-lbl">Timeline</span>
+            <div id="cgYears" style="display:flex;gap:6px;"></div>
+          </div>
+        </div>
+        <div class="cg-stats" id="cgStats"></div>
+        <div id="cgCards"></div>
+      </div>
     </div>
   </main>
 
@@ -1812,6 +1892,204 @@ loadAllRepos().catch(err => {
 });
 
 </script>
+
+<!-- ═══════════ COMMIT ACTIVITY (both GitHub IDs, animated, timeline) ═══════════ -->
+<script>
+(function () {
+  const USERS = [
+    { user: 'yashtambade56-ux', label: 'GitHub Main' },
+    { user: 'Yashhh710',        label: 'GitHub Alt'  }
+  ];
+  // Timeline buttons — only 2026 for now. Add more later, e.g. [2026, 2027]
+  const YEARS = [2026];
+  const API = (u, y) => `https://github-contributions-api.jogruber.de/v4/${u}?y=${y}`;
+  const STEP = 15; // 12px cell + 3px gap
+  const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+  const section = document.getElementById('commitSection');
+  if (!section) return;
+
+  const tip = document.createElement('div');
+  tip.className = 'cg-tip';
+  document.body.appendChild(tip);
+
+  const yearsEl = section.querySelector('#cgYears');
+  const statsEl = section.querySelector('#cgStats');
+  const cardsEl = section.querySelector('#cgCards');
+
+  let currentYear = YEARS[0];
+  const cache = {};
+
+  YEARS.forEach(y => {
+    const b = document.createElement('button');
+    b.className = 'cg-year-btn' + (y === currentYear ? ' active' : '');
+    b.textContent = y;
+    b.onclick = () => {
+      currentYear = y;
+      yearsEl.querySelectorAll('.cg-year-btn').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    };
+    yearsEl.appendChild(b);
+  });
+
+  const fmt = n => n.toLocaleString('en-IN');
+  const pad = n => String(n).padStart(2, '0');
+
+  function countUp(el, to, dur = 1200) {
+    const t0 = performance.now();
+    (function step(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+
+  async function load(user, year) {
+    const key = user + year;
+    if (cache[key]) return cache[key];
+    const res = await fetch(API(user, year));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const json = await res.json();
+    const map = {};
+    (json.contributions || []).forEach(c => { map[c.date] = c; });
+    cache[key] = map;
+    return map;
+  }
+
+  // 0 = no commits (no colour), 1 = lightest green … 4 = darkest green
+  function levelOf(c) {
+    if (!c || !c.count) return 0;
+    if (typeof c.level === 'number') return c.level;
+    const n = c.count;
+    return n < 3 ? 1 : n < 6 ? 2 : n < 10 ? 3 : 4;
+  }
+
+  function buildGraph(map, year) {
+    const startDow = new Date(Date.UTC(year, 0, 1)).getUTCDay();
+    const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    const total = isLeap ? 366 : 365;
+    const cols = Math.ceil((startDow + total) / 7);
+    const now = new Date();
+    const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+
+    let cells = '';
+    for (let i = 0; i < startDow; i++) cells += `<span class="cg-cell empty"></span>`;
+
+    let sum = 0, best = 0;
+    const monthLabels = [];
+    for (let d = 0; d < total; d++) {
+      const dt = new Date(Date.UTC(year, 0, 1 + d));
+      const ds = `${year}-${pad(dt.getUTCMonth() + 1)}-${pad(dt.getUTCDate())}`;
+      const idx = startDow + d, col = Math.floor(idx / 7), row = idx % 7;
+      if (dt.getUTCDate() === 1) monthLabels.push(`<span style="left:${col * STEP}px">${MONTHS[dt.getUTCMonth()]}</span>`);
+      const c = map[ds];
+      const n = c ? c.count : 0;
+      const future = ds > todayStr;
+      sum += n; if (n > best) best = n;
+      cells += `<span class="cg-cell l${levelOf(c)}${future ? ' future' : ''}" style="--c:${col};--r:${row}" data-d="${ds}" data-n="${n}"></span>`;
+    }
+
+    const html = `
+      <div class="cg-scroll"><div class="cg-wrap">
+        <div class="cg-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+        <div class="cg-graph" style="width:${cols * STEP}px">
+          <div class="cg-months">${monthLabels.join('')}</div>
+          <div class="cg-grid">${cells}</div>
+        </div>
+      </div></div>
+      <div class="cg-legend">Less
+        <i style="box-shadow:inset 0 0 0 1px #2a2a2a"></i><i style="background:#9be9a8"></i><i style="background:#40c463"></i><i style="background:#30a14e"></i><i style="background:#216e39"></i>
+      More</div>`;
+    return { html, sum, best };
+  }
+
+  function attachTips(root) {
+    root.querySelectorAll('.cg-cell:not(.empty)').forEach(c => {
+      c.addEventListener('mouseenter', () => {
+        const n = +c.dataset.n;
+        const date = new Date(c.dataset.d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        tip.textContent = `${n} contribution${n === 1 ? '' : 's'} · ${date}`;
+        tip.classList.add('show');
+      });
+      c.addEventListener('mousemove', e => { tip.style.left = (e.clientX + 12) + 'px'; tip.style.top = (e.clientY - 30) + 'px'; });
+      c.addEventListener('mouseleave', () => tip.classList.remove('show'));
+    });
+  }
+
+  let renderToken = 0;
+  async function render() {
+    const token = ++renderToken;
+    statsEl.innerHTML = '';
+    cardsEl.innerHTML = USERS.map(u => `
+      <div class="cg-card in">
+        <div class="cg-card-head"><a class="cg-user" href="https://github.com/${u.user}" target="_blank" rel="noopener">${u.label} <small>@${u.user}</small></a></div>
+        <div class="cg-skel"></div>
+      </div>`).join('');
+
+    const results = await Promise.all(USERS.map(u => load(u.user, currentYear).then(m => ({ ok: true, m })).catch(e => ({ ok: false, e }))));
+    if (token !== renderToken) return;
+
+    let totalAll = 0, bestAll = 0, okCount = 0;
+    const activeDays = new Set();
+
+    cardsEl.innerHTML = '';
+    results.forEach((r, i) => {
+      const u = USERS[i];
+      const card = document.createElement('div');
+      card.className = 'cg-card';
+      if (!r.ok) {
+        card.innerHTML = `<div class="cg-card-head"><a class="cg-user" href="https://github.com/${u.user}" target="_blank" rel="noopener">${u.label} <small>@${u.user}</small></a></div>
+          <div class="cg-msg">Couldn't load contributions right now.<button>Retry</button></div>`;
+        card.querySelector('button').onclick = () => { delete cache[u.user + currentYear]; render(); };
+        card.classList.add('in');
+        cardsEl.appendChild(card);
+        return;
+      }
+      okCount++;
+      const g = buildGraph(r.m, currentYear);
+      totalAll += g.sum; bestAll = Math.max(bestAll, g.best);
+      Object.values(r.m).forEach(c => { if (c.count > 0) activeDays.add(c.date); });
+      card.innerHTML = `
+        <div class="cg-card-head">
+          <a class="cg-user" href="https://github.com/${u.user}" target="_blank" rel="noopener">${u.label} <small>@${u.user}</small></a>
+          <div class="cg-total"><b data-count="${g.sum}">0</b> contributions in ${currentYear}</div>
+        </div>${g.html}`;
+      cardsEl.appendChild(card);
+      attachTips(card);
+    });
+
+    statsEl.innerHTML = [
+      ['Total contributions', totalAll],
+      ['Active days', activeDays.size],
+      ['Best single day', bestAll],
+      ['Accounts', okCount]
+    ].map(([l, v]) => `<div class="cg-stat"><div class="cg-stat-val" data-count="${v}">0</div><div class="cg-stat-lbl">${l}</div></div>`).join('');
+
+    // Start animation when the section scrolls into view
+    const start = () => {
+      cardsEl.querySelectorAll('.cg-card').forEach((card, i) => {
+        setTimeout(() => {
+          card.classList.add('in');
+          const grid = card.querySelector('.cg-grid');
+          if (grid) grid.classList.add('play');
+          const t = card.querySelector('[data-count]');
+          if (t) countUp(t, +t.dataset.count);
+        }, i * 250);
+      });
+      statsEl.querySelectorAll('[data-count]').forEach(el => countUp(el, +el.dataset.count));
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => {
+        if (es.some(e => e.isIntersecting)) { io.disconnect(); if (token === renderToken) start(); }
+      }, { threshold: 0.15 });
+      io.observe(section.querySelector('.cg-head'));
+    } else start();
+  }
+
+  render();
+})();
+</script>
+
 <script>
   window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 </script>
