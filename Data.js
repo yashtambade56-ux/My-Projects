@@ -175,4 +175,5 @@ const REPO_OVERRIDES = {
 "TravelMate-Documentation": { img: "imgs/TravelMate-Documentation.png", category: ["web","main"], account: "Yashhh710", live: "https://yashhh710.github.io/TravelMate-Documentation/", source: "https://github.com/Yashhh710/TravelMate-Documentation" },
 "StaffSwift-Resume-Dataset": { img: "imgs/StaffSwift-Resume-Dataset.png", category: ["web","main"], account: "Yashhh710", live: "https://staftswift.vercel.app/", source: "https://github.com/Yashhh710/StaffSwift-Resume-Dataset" },
 "DBSCAN-Accident-Hotspot-Explorer": { img: "imgs/DBSCAN-Accident-Hotspot-Explorer.png", category: ["web","main"], account: "Yashhh710", live: "https://yashhh710.github.io/DBSCAN-Accident-Hotspot-Explorer/", source: "https://github.com/Yashhh710/DBSCAN-Accident-Hotspot-Explorer" },
+"customer-service-ticket-buffer": { img: "imgs/customer-service-ticket-buffer.png", category: ["web","main"], account: "Yashhh710", live: "https://customer-service-ticket-buffer.vercel.app/", source: "https://github.com/Yashhh710/customer-service-ticket-buffer" },
 };
