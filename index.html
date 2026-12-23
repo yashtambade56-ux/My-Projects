@@ -462,6 +462,7 @@ header {
 }
 
 .search-bar {
+  position: relative;
   flex: 1;
   max-width: 480px;
   display: flex;
@@ -478,6 +479,172 @@ header {
   color: var(--tp); font-family: 'Inter',sans-serif; font-size: 13px; width: 100%;
 }
 .search-bar input::placeholder { color: var(--tm); }
+.search-suggestions {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  left: 0;
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  max-height: 168px;
+  padding: 4px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg-side);
+  box-shadow: 0 14px 32px rgba(0,0,0,.38);
+  animation: searchSuggestionsIn .18s ease-out both;
+  transition: height .24s cubic-bezier(.2,.8,.2,1);
+}
+.search-suggestions[hidden] { display: none; }
+.search-suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.search-suggestion {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: auto;
+  min-width: 0;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tp);
+  font: 500 12px 'Inter', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+.search-suggestion:hover,
+.search-suggestion:focus-visible,
+.search-suggestion.is-active {
+  outline: none;
+  background: var(--bg-hover);
+  color: var(--tp);
+}
+.search-suggestion-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.search-suggestion-thumb {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  overflow: hidden;
+  color: var(--ts);
+  font-size: 11px;
+  font-weight: 700;
+}
+.search-suggestion-thumb-fallback {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg-card);
+}
+.search-suggestion-thumb-fallback[hidden] { display: none; }
+.search-suggestion-thumb img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 64px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.search-suggestion-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-suggestion-category {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--tm);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.search-suggestion-info {
+  display: grid;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tm);
+  font: 600 11px 'Inter', sans-serif;
+  cursor: help;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.search-suggestion-info:hover,
+.search-suggestion-info:focus-visible {
+  outline: none;
+  border-color: var(--ts);
+  background: var(--bg-hover);
+  color: var(--tp);
+}
+.search-suggestion-tooltip {
+  position: fixed;
+  z-index: 9999;
+  width: min(320px, calc(100vw - 24px));
+  max-height: 160px;
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-side);
+  box-shadow: 0 12px 30px rgba(0,0,0,.42);
+  color: var(--ts);
+  font-size: 11px;
+  line-height: 1.55;
+  pointer-events: auto;
+  animation: searchSuggestionsIn .14s ease-out both;
+}
+.search-suggestion-tooltip[hidden] { display: none; }
+.search-suggestion-tooltip-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--tm);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.search-suggestion-tooltip-copy {
+  display: block;
+  color: var(--ts);
+}
+.search-suggestions-empty {
+  padding: 10px;
+  color: var(--ts);
+  font-size: 12px;
+}
+@keyframes searchSuggestionsIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .search-suggestions { animation: none; transition: none; }
+}
 .search-clear-btn {
   display: none;
   align-items: center;
@@ -591,6 +758,7 @@ html[data-theme="light"] .search-hl {
   header { flex-wrap: wrap; height: auto; padding: 9px 12px; gap: 8px 10px; }
   .search-bar { min-width: 0; }
   .quick-filters { order: 3; width: 100%; margin: 0; padding: 0; border-left: 0; }
+  .blog-view-heading { top: 16px; }
   .quick-filters .qf-btn { flex: 1; justify-content: center; height: 32px; }
 }
 
@@ -703,14 +871,56 @@ html[data-theme="light"] .search-hl {
   animation: cardIn .45s cubic-bezier(.22,1,.36,1) forwards;
 }
 .blog-view {
+  --blog-view-padding: clamp(24px, 5vw, 56px);
   width: 100%;
   min-height: 100%;
-  padding: clamp(24px, 5vw, 56px);
+  padding: var(--blog-view-padding);
+  container-type: inline-size;
   animation: cardIn .45s cubic-bezier(.22,1,.36,1) forwards;
 }
+.blog-view-hero {
+  position: relative;
+  isolation: isolate;
+  width: calc(100% + var(--blog-view-padding) + var(--blog-view-padding));
+  aspect-ratio: 8 / 3;
+  margin: calc(0px - var(--blog-view-padding)) calc(0px - var(--blog-view-padding)) 34px;
+  overflow: visible;
+  background: #111;
+}
+.blog-view-hero::before {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, transparent 56%, rgba(18,18,18,.35) 72%, var(--bg-main) 100%);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  content: "";
+  pointer-events: none;
+}
+.blog-view-hero img {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.blog-view-hero-light { display: none !important; }
+html[data-theme="light"] .blog-view-hero-dark { display: none; }
+html[data-theme="light"] .blog-view-hero-light { display: block !important; }
+html[data-theme="light"] .blog-view-hero::before {
+  background:
+    linear-gradient(180deg, transparent 0%, transparent 56%, rgba(245,246,248,.62) 72%, var(--bg-main) 100%);
+}
 .blog-view-heading {
+  position: absolute;
+  z-index: 2;
+  top: clamp(20px, 5vh, 64px);
+  right: clamp(20px, 7vw, 96px);
+  left: clamp(20px, 7vw, 96px);
   max-width: 720px;
-  margin: 0 auto 34px;
+  margin: 0;
 }
 .blog-view-eyebrow {
   margin: 0 0 8px;
@@ -721,16 +931,107 @@ html[data-theme="light"] .search-hl {
 }
 .blog-view-heading h1 {
   margin: 0;
-  color: var(--tp);
-  font-size: clamp(30px, 5vw, 48px);
+  color: #f1faee;
+  font-size: clamp(30px, 7vw, 72px);
   letter-spacing: -.04em;
+  text-shadow: 0 2px 8px rgba(0,0,0,.72);
 }
 .blog-view-heading p:last-child {
   margin: 10px 0 0;
-  color: var(--ts);
-  font-size: 14px;
+  color: #f1faee;
+  font-size: clamp(12px, 1.6vw, 17px);
   line-height: 1.65;
+  text-shadow: 0 1px 6px rgba(0,0,0,.78);
 }
+.blog-list-controls {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: flex-end;
+  max-width: 920px;
+  margin: 0 auto 14px;
+}
+.blog-view-hero > .blog-list-controls {
+  position: absolute;
+  right: clamp(20px, 7vw, 96px);
+  bottom: clamp(14px, 3vh, 30px);
+  max-width: none;
+  margin: 0;
+}
+.blog-sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-width: 142px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--tp);
+  font: 500 12px 'Inter', sans-serif;
+  cursor: pointer;
+  transition: background .16s ease, border-color .16s ease;
+}
+.blog-sort:hover,
+.blog-sort[aria-expanded="true"] {
+  background: var(--bg-hover);
+  border-color: var(--tm);
+}
+.blog-sort svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transition: transform .18s ease;
+}
+.blog-sort[aria-expanded="true"] svg { transform: rotate(180deg); }
+.blog-sort-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 142px;
+  padding: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-side);
+  box-shadow: 0 12px 28px rgba(0,0,0,.4);
+  animation: searchSuggestionsIn .16s ease-out both;
+}
+.blog-view-hero .blog-sort-menu {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.blog-sort-menu[hidden] { display: none; }
+.blog-sort-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ts);
+  font: 500 12px 'Inter', sans-serif;
+  text-align: left;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease;
+}
+.blog-sort-option:hover,
+.blog-sort-option:focus-visible,
+.blog-sort-option[aria-selected="true"] {
+  outline: none;
+  background: var(--bg-hover);
+  color: var(--tp);
+}
+.blog-sort-check {
+  color: var(--accent);
+  opacity: 0;
+}
+.blog-sort-option[aria-selected="true"] .blog-sort-check { opacity: 1; }
 .blog-card {
   position: relative;
   display: grid;
@@ -881,7 +1182,18 @@ html[data-theme="light"] .blog-card-copy {
   background: linear-gradient(145deg, #fff, #f8f8f8);
 }
 @media (max-width: 620px) {
-  .blog-view { padding: 24px 16px; }
+  .blog-view {
+    --blog-view-padding: 16px;
+    padding: var(--blog-view-padding);
+  }
+  .blog-view-heading { top: 8px; }
+  .blog-view-eyebrow { margin-bottom: 4px; font-size: 9px; }
+  .blog-view-heading h1 { font-size: clamp(24px, 8vw, 30px); line-height: 1; }
+  .blog-view-heading p:last-child { margin-top: 3px; font-size: 10px; line-height: 1.2; }
+  .blog-view-hero > .blog-list-controls { right: 16px; bottom: 8px; }
+  .blog-view-hero > .blog-list-controls .blog-sort { min-width: 120px; padding: 6px 9px; }
+}
+@container (max-width: 620px) {
   .blog-card { grid-template-columns: 1fr; border-radius: 28px; }
   .blog-card-art { width: 100%; min-height: 190px; }
   .blog-card-copy {
@@ -1043,9 +1355,7 @@ html[data-theme="light"] .blog-card-copy {
 }
 @media (max-width: 768px) {
   .layout.about-view-active aside,
-  .layout.about-view-active .right-panel,
-  .layout.blog-view-active aside,
-  .layout.blog-view-active .right-panel {
+  .layout.about-view-active .right-panel {
     display: none;
   }
   .about-hero-copy { padding: 40px 16px 36px; }
@@ -1842,27 +2152,27 @@ html[data-theme="light"] .hero-editorial {
   background: linear-gradient(to right, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.62) 52%, rgba(255,255,255,0.22) 100%);
 }
 html[data-theme="light"] .hero-ed-top {
-  color: var(--ts);
-  text-shadow: none;
+  color: #f2e9e4;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);
 }
 html[data-theme="light"] .hero-ed-title {
-  color: var(--tp);
-  text-shadow: 0 2px 12px rgba(255,255,255,0.6);
+  color: #f2e9e4;
+  text-shadow: 0 2px 14px rgba(0,0,0,.82);
 }
 html[data-theme="light"] .hero-ed-desc {
-  color: var(--ts);
-  text-shadow: none;
+  color: #f2e9e4;
+  text-shadow: 0 1px 8px rgba(0,0,0,.82);
 }
 html[data-theme="light"] .hero-ed-stats {
-  color: var(--ts);
-  text-shadow: none;
+  color: #f2e9e4;
+  text-shadow: 0 1px 7px rgba(0,0,0,.82);
 }
 html[data-theme="light"] .hero-ed-stat strong {
-  color: var(--tp);
+  color: #f2e9e4;
 }
 html[data-theme="light"] .hero-ed-scroll {
-  color: var(--ts);
-  text-shadow: none;
+  color: #f2e9e4;
+  text-shadow: 0 1px 8px rgba(0,0,0,.8);
 }
 
 @media (max-width: 768px) {
@@ -4273,8 +4583,9 @@ html[data-theme="light"] .es {
   <div class="logo" id="logoEl">YT</div>
   <div class="search-bar">
     <span style="color:#555;font-size:13px;">🔍</span>
-    <input type="text" id="searchInput" placeholder="Search projects..." oninput="onSearchInput()">
+    <input type="text" id="searchInput" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="searchSuggestions" aria-expanded="false" placeholder="Search projects..." oninput="onSearchInput()">
     <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" title="Clear search" onclick="clearSearch()">✕</button>
+    <div class="search-suggestions" id="searchSuggestions" role="listbox" aria-label="Project suggestions" hidden></div>
   </div>
   <div class="quick-filters" id="topPageNav">
     <div class="qf-hover-indicator" id="topNavHoverIndicator"></div>
@@ -4286,7 +4597,7 @@ html[data-theme="light"] .es {
       <span class="qf-icon">👤</span>About
     </button>
     <button class="qf-btn" type="button" data-page="blog" onclick="setPage('blog', this)">
-      <span class="qf-icon">✍️</span>Blog
+      <span class="qf-icon">✍️</span>Blogs
     </button>
   </div>
   <div class="header-right">
@@ -4743,14 +5054,33 @@ html[data-theme="light"] .es {
       </section>
     </div>
     <div id="blogView" class="blog-view" style="display:none;" aria-labelledby="blogViewTitle">
-      <div class="blog-view-heading">
-        <p class="blog-view-eyebrow">NOTES &amp; STORIES</p>
-        <h1 id="blogViewTitle">From the Blog</h1>
-        <p>Research, ideas and stories about the things that keep me curious.</p>
+      <div class="blog-view-hero">
+        <img class="blog-view-hero-dark" src="Social/dark-blog.png" alt="" width="2048" height="768" decoding="async">
+        <img class="blog-view-hero-light" src="Social/light-blog.png" alt="" width="2048" height="768" decoding="async">
+        <div class="blog-view-heading">
+          <p class="blog-view-eyebrow">NOTES &amp; STORIES</p>
+          <h1 id="blogViewTitle">From the Blog</h1>
+          <p>Research, ideas and stories about the things that keep me curious.</p>
+        </div>
+        <div class="blog-list-controls" id="blogSortControl">
+          <button id="blogSortButton" class="blog-sort" type="button" aria-label="Sort blog posts" aria-haspopup="listbox" aria-controls="blogSortMenu" aria-expanded="false">
+            <span id="blogSortLabel">Latest</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="blogSortMenu" class="blog-sort-menu" role="listbox" aria-label="Sort blog posts" hidden>
+            <button class="blog-sort-option" type="button" role="option" aria-selected="true" tabindex="-1" data-sort="latest">
+              <span>Latest</span><span class="blog-sort-check" aria-hidden="true">✓</span>
+            </button>
+            <button class="blog-sort-option" type="button" role="option" aria-selected="false" tabindex="-1" data-sort="oldest">
+              <span>Oldest</span><span class="blog-sort-check" aria-hidden="true">✓</span>
+            </button>
+          </div>
+        </div>
       </div>
-      <a class="blog-card" href="blogs/The-Lost-Blueprints.html" target="_blank" rel="noopener noreferrer">
+      <div id="blogCardList">
+      <a class="blog-card" data-published="2026-12-23" href="blogs/The-Lost-Blueprints.html" target="_blank" rel="noopener noreferrer">
         <div class="blog-card-art">
-          <img src="https://github.com/yashtambade56-ux/My-Projects/blob/main/imgs/blog-img/The-Lost-Blueprints.png?raw=true" alt="Architectural side elevation of the Kailasa Temple at Ellora" loading="lazy" decoding="async">
+          <img src="imgs/lost-blueprints-cover.jpg" alt="Architectural side elevation of the Kailasa Temple at Ellora" loading="lazy" decoding="async">
         </div>
         <div class="blog-card-copy">
           <div class="blog-card-watermark" aria-hidden="true">
@@ -5083,13 +5413,14 @@ html[data-theme="light"] .es {
           </div>
           <p class="blog-card-meta">
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>23 December 2026</span>
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>16 min read</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min read</span>
           </p>
           <h2>The Lost Blueprints</h2>
           <p>Exploring the engineering, knowledge and forgotten innovations of ancient India.</p>
           <span class="blog-card-link">Read the story <span aria-hidden="true">→</span></span>
         </div>
       </a>
+      </div>
     </div>
   </main>
 
@@ -5242,6 +5573,9 @@ let heroIndex = 0;
 let heroTimer;
 let currentFilter = 'all';
 let quickFilterCats = null;
+let activeSearchSuggestionIndex = -1;
+let selectedSearchRepoId = null;
+let searchSuggestionTooltipHideTimer = 0;
 
 /* ─── helpers ─── */
 function timeAgo(iso) {
@@ -5569,10 +5903,48 @@ function highlightMatch(text, rawQuery) {
   }
 }
 
-function searchProjects(repos, rawQuery, filter, qfCats) {
+function getSearchMatchReasons(repo, rawQuery) {
   const normQ = normalizeSearch(rawQuery);
   const words = normQ ? normQ.split(' ').filter(Boolean) : [];
-  const compactQ = normQ.replace(/\s+/g, '');
+  if (!words.length) return [];
+
+  const categories = Array.isArray(repo.category) ? repo.category : [repo.category];
+  const fields = [
+    { key: 'name', label: 'Project name', value: repo.name || '', values: [repo.name || ''] },
+    { key: 'description', label: 'Description', value: repo.desc || '', values: [repo.desc || ''] },
+    { key: 'language', label: 'Language', value: repo.lang || '', values: [repo.lang || ''] },
+    { key: 'category', label: 'Category', value: categories.map(catLabel).join(' '), values: categories.map(catLabel) },
+    { key: 'topics', label: 'Topics', value: (repo.topics || []).join(' '), values: repo.topics || [] }
+  ];
+  const reasons = new Map();
+
+  for (const word of words) {
+    const wordCompact = word.replace(/\s+/g, '');
+    const prefixRe = new RegExp(`\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
+    const matches = fields.map(field => {
+      const values = field.values.filter(value => {
+        const fieldNorm = normalizeSearch(value);
+        if (prefixRe.test(fieldNorm)) return true;
+        return field.key === 'name' && fieldNorm.replace(/\s+/g, '').includes(wordCompact);
+      });
+      return values.length ? { field, values } : null;
+    }).filter(Boolean);
+    if (!matches.length) return null;
+
+    matches.forEach(({ field, values }) => {
+      if (!reasons.has(field.key)) reasons.set(field.key, { ...field, terms: [], matchedValues: [] });
+      const reason = reasons.get(field.key);
+      if (!reason.terms.includes(word)) reason.terms.push(word);
+      values.forEach(value => {
+        if (!reason.matchedValues.includes(value)) reason.matchedValues.push(value);
+      });
+    });
+  }
+
+  return [...reasons.values()];
+}
+
+function searchProjects(repos, rawQuery, filter, qfCats) {
   const seen = new Set();
 
   return repos.filter(r => {
@@ -5582,25 +5954,9 @@ function searchProjects(repos, rawQuery, filter, qfCats) {
     const catOk = filter === 'all' || cats.includes(filter);
     if (!qfOk || !catOk) return false;
 
-    if (!words.length) {
-      seen.add(r.id);
-      return true;
-    }
-
-    const catNames = cats.map(catLabel).join(' ');
-    const fields = [r.name, r.desc, r.lang, catNames, (r.topics || []).join(' ')];
-    const match = words.every(w => {
-      const wCompact = w.replace(/\s+/g, '');
-      const prefixRe = new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`);
-      return fields.some((f, idx) => {
-        const fNorm = normalizeSearch(f);
-        if (prefixRe.test(fNorm)) return true;
-        if (idx === 0 && fNorm.replace(/\s+/g, '').includes(wCompact)) return true;
-        return false;
-      });
-    });
-    if (match) seen.add(r.id);
-    return match;
+    const matches = getSearchMatchReasons(r, rawQuery) !== null;
+    if (matches) seen.add(r.id);
+    return matches;
   });
 }
 
@@ -5611,23 +5967,291 @@ function onSearchInput() {
   renderCards(currentFilter);
 }
 
+function hideSearchSuggestions() {
+  const input = document.getElementById('searchInput');
+  const suggestions = document.getElementById('searchSuggestions');
+  if (suggestions) {
+    suggestions.hidden = true;
+    suggestions.style.height = '0px';
+  }
+  if (input) {
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  }
+  activeSearchSuggestionIndex = -1;
+  hideSearchSuggestionTooltip();
+}
+
+function getSearchSuggestionTooltip() {
+  let tooltip = document.getElementById('searchSuggestionTooltip');
+  if (tooltip) return tooltip;
+
+  tooltip = document.createElement('div');
+  tooltip.id = 'searchSuggestionTooltip';
+  tooltip.className = 'search-suggestion-tooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.hidden = true;
+  tooltip.addEventListener('pointerenter', () => clearTimeout(searchSuggestionTooltipHideTimer));
+  tooltip.addEventListener('pointerleave', scheduleSearchSuggestionTooltipHide);
+  document.body.appendChild(tooltip);
+  return tooltip;
+}
+
+function showSearchSuggestionTooltip(button, repo, query) {
+  clearTimeout(searchSuggestionTooltipHideTimer);
+  searchSuggestionTooltipHideTimer = 0;
+  const tooltip = getSearchSuggestionTooltip();
+  const label = document.createElement('span');
+  label.className = 'search-suggestion-tooltip-label';
+  label.textContent = 'Why this project appears';
+  const reasons = getSearchMatchReasons(repo, query) || [];
+  const rows = reasons.map(reason => {
+    const row = document.createElement('span');
+    row.className = 'search-suggestion-tooltip-copy';
+    const value = reason.key === 'description'
+      ? `matches “${reason.terms.join(', ')}”`
+      : (reason.key === 'category' || reason.key === 'topics'
+        ? reason.matchedValues.join(', ')
+        : reason.value);
+    row.innerHTML = `<strong>${escapeHtml(reason.label)}:</strong> ${highlightMatch(value, query)}`;
+    return row;
+  });
+  tooltip.replaceChildren(label, ...rows);
+  tooltip.hidden = false;
+  button.setAttribute('aria-describedby', tooltip.id);
+  button.setAttribute('aria-expanded', 'true');
+
+  const buttonRect = button.getBoundingClientRect();
+  const tooltipRect = tooltip.getBoundingClientRect();
+  const margin = 12;
+  const left = Math.max(margin, Math.min(
+    buttonRect.right - tooltipRect.width,
+    window.innerWidth - tooltipRect.width - margin
+  ));
+  const belowTop = buttonRect.bottom + 6;
+  const top = belowTop + tooltipRect.height <= window.innerHeight - margin
+    ? belowTop
+    : Math.max(margin, buttonRect.top - tooltipRect.height - 6);
+  tooltip.style.left = `${left}px`;
+  tooltip.style.top = `${top}px`;
+}
+
+function scheduleSearchSuggestionTooltipHide() {
+  clearTimeout(searchSuggestionTooltipHideTimer);
+  searchSuggestionTooltipHideTimer = window.setTimeout(() => {
+    const tooltip = document.getElementById('searchSuggestionTooltip');
+    if (!tooltip?.matches(':hover')) hideSearchSuggestionTooltip();
+  }, 180);
+}
+
+function hideSearchSuggestionTooltip() {
+  clearTimeout(searchSuggestionTooltipHideTimer);
+  searchSuggestionTooltipHideTimer = 0;
+  const tooltip = document.getElementById('searchSuggestionTooltip');
+  if (tooltip) tooltip.hidden = true;
+  document.querySelectorAll('.search-suggestion-info[aria-describedby="searchSuggestionTooltip"]')
+    .forEach(button => {
+      button.removeAttribute('aria-describedby');
+      button.setAttribute('aria-expanded', 'false');
+    });
+}
+
+function setActiveSearchSuggestion(index) {
+  const input = document.getElementById('searchInput');
+  const suggestions = document.getElementById('searchSuggestions');
+  if (!input || !suggestions) return;
+
+  const options = [...suggestions.querySelectorAll('.search-suggestion')];
+  activeSearchSuggestionIndex = options.length ? (index + options.length) % options.length : -1;
+  options.forEach((option, optionIndex) => {
+    const active = optionIndex === activeSearchSuggestionIndex;
+    option.classList.toggle('is-active', active);
+    option.setAttribute('aria-selected', String(active));
+  });
+
+  const activeOption = options[activeSearchSuggestionIndex];
+  if (activeOption) {
+    input.setAttribute('aria-activedescendant', activeOption.id);
+    activeOption.scrollIntoView({ block: 'nearest' });
+  } else {
+    input.removeAttribute('aria-activedescendant');
+  }
+}
+
+function updateSearchSuggestions(rawQuery) {
+  const input = document.getElementById('searchInput');
+  const suggestions = document.getElementById('searchSuggestions');
+  if (!input || !suggestions) return;
+
+  hideSearchSuggestionTooltip();
+  const query = String(rawQuery || '').trim();
+  activeSearchSuggestionIndex = -1;
+  input.removeAttribute('aria-activedescendant');
+  if (!query) {
+    hideSearchSuggestions();
+    return;
+  }
+
+  const previousHeight = suggestions.hidden ? 0 : suggestions.getBoundingClientRect().height;
+  suggestions.style.height = `${previousHeight}px`;
+  const matches = searchProjects(ALL_REPOS, query, currentFilter, quickFilterCats);
+  suggestions.replaceChildren();
+
+  if (!matches.length) {
+    const empty = document.createElement('div');
+    empty.className = 'search-suggestions-empty';
+    empty.setAttribute('role', 'status');
+    empty.textContent = 'No projects found';
+    suggestions.appendChild(empty);
+  } else {
+    matches.forEach((repo, index) => {
+      const item = document.createElement('div');
+      item.className = 'search-suggestion-item';
+      item.setAttribute('role', 'presentation');
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'search-suggestion';
+      option.id = `searchSuggestion-${index}`;
+      option.setAttribute('role', 'option');
+      option.setAttribute('aria-selected', 'false');
+
+      const copy = document.createElement('span');
+      copy.className = 'search-suggestion-copy';
+      const thumb = document.createElement('span');
+      thumb.className = 'search-suggestion-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      const fallback = document.createElement('span');
+      fallback.className = 'search-suggestion-thumb-fallback';
+      fallback.textContent = repo.name.slice(0, 1).toUpperCase();
+      const imageSource = repoImage(repo);
+      fallback.hidden = Boolean(imageSource);
+      thumb.appendChild(fallback);
+      if (imageSource) {
+        const image = document.createElement('img');
+        image.src = imageSource;
+        image.alt = '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => {
+          image.remove();
+          fallback.hidden = false;
+        }, { once: true });
+        thumb.appendChild(image);
+      }
+      copy.appendChild(thumb);
+
+      const name = document.createElement('span');
+      name.className = 'search-suggestion-name';
+      name.innerHTML = highlightMatch(repo.name, query);
+      copy.appendChild(name);
+      option.appendChild(copy);
+
+      const categories = Array.isArray(repo.category) ? repo.category : [repo.category];
+      const category = categories.find(value => value && value !== 'main' && value !== 'timepass');
+      const categoryLabel = document.createElement('span');
+      categoryLabel.className = 'search-suggestion-category';
+      categoryLabel.textContent = category
+        ? catLabel(category)
+        : (categories.includes('main') ? 'Main' : categories.includes('timepass') ? 'Time Pass' : 'Project');
+      option.appendChild(categoryLabel);
+
+      option.addEventListener('click', () => {
+        input.value = repo.name;
+        selectedSearchRepoId = repo.id;
+        const clearBtn = document.getElementById('searchClearBtn');
+        if (clearBtn) clearBtn.classList.add('visible');
+        hideSearchSuggestions();
+        renderCards(currentFilter);
+        input.focus();
+      });
+
+      item.appendChild(option);
+      const info = document.createElement('button');
+      info.type = 'button';
+      info.className = 'search-suggestion-info';
+      info.textContent = 'i';
+      info.setAttribute('aria-label', `Why does ${repo.name} match?`);
+      info.setAttribute('aria-expanded', 'false');
+      info.addEventListener('pointerenter', () => showSearchSuggestionTooltip(info, repo, query));
+      info.addEventListener('pointerleave', scheduleSearchSuggestionTooltipHide);
+      info.addEventListener('focus', () => showSearchSuggestionTooltip(info, repo, query));
+      info.addEventListener('blur', scheduleSearchSuggestionTooltipHide);
+      info.addEventListener('click', () => showSearchSuggestionTooltip(info, repo, query));
+      item.appendChild(info);
+      suggestions.appendChild(item);
+    });
+  }
+
+  suggestions.hidden = false;
+  input.setAttribute('aria-expanded', 'true');
+  requestAnimationFrame(() => {
+    if (suggestions.hidden) return;
+    const styles = getComputedStyle(suggestions);
+    const borders = parseFloat(styles.borderTopWidth) + parseFloat(styles.borderBottomWidth);
+    const padding = parseFloat(styles.paddingTop) + parseFloat(styles.paddingBottom);
+    const gap = parseFloat(styles.rowGap) || 0;
+    const children = [...suggestions.children];
+    const contentHeight = children.reduce((height, child) => height + child.getBoundingClientRect().height, 0);
+    const maxHeight = parseFloat(styles.maxHeight);
+    const targetHeight = Math.min(contentHeight + Math.max(0, children.length - 1) * gap + padding + borders, maxHeight);
+    suggestions.style.height = `${targetHeight}px`;
+  });
+}
+
 function clearSearch() {
   const input = document.getElementById('searchInput');
   const clearBtn = document.getElementById('searchClearBtn');
+  selectedSearchRepoId = null;
   if (input) {
     input.value = '';
     input.focus();
   }
   if (clearBtn) clearBtn.classList.remove('visible');
+  hideSearchSuggestions();
   renderCards(currentFilter);
 }
 
 document.getElementById('searchInput').addEventListener('keydown', e => {
   if (e.key === 'Escape') {
-    clearSearch();
+    const suggestions = document.getElementById('searchSuggestions');
+    if (suggestions && !suggestions.hidden) {
+      e.preventDefault();
+      hideSearchSuggestions();
+    } else {
+      clearSearch();
+    }
+  } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    const input = document.getElementById('searchInput');
+    const suggestions = document.getElementById('searchSuggestions');
+    if (suggestions && suggestions.hidden && input.value.trim()) {
+      updateSearchSuggestions(input.value);
+    }
+    const optionCount = suggestions?.querySelectorAll('.search-suggestion').length || 0;
+    if (!suggestions?.hidden && optionCount) {
+      e.preventDefault();
+      const nextIndex = e.key === 'ArrowDown'
+        ? activeSearchSuggestionIndex + 1
+        : (activeSearchSuggestionIndex < 0 ? optionCount - 1 : activeSearchSuggestionIndex - 1);
+      setActiveSearchSuggestion(nextIndex);
+    }
   } else if (e.key === 'Enter' && LAST_SEARCH_RESULTS.length > 0) {
-    e.preventDefault();
-    openModal(LAST_SEARCH_RESULTS[0]);
+    const activeOption = document.getElementById('searchSuggestions')
+      ?.querySelector('.search-suggestion.is-active');
+    if (activeOption) {
+      e.preventDefault();
+      activeOption.click();
+    } else {
+      e.preventDefault();
+      openModal(LAST_SEARCH_RESULTS[0]);
+    }
+  }
+});
+
+document.addEventListener('pointerdown', event => {
+  const searchBar = document.querySelector('.search-bar');
+  const tooltip = document.getElementById('searchSuggestionTooltip');
+  if (searchBar && !searchBar.contains(event.target) && !tooltip?.contains(event.target)) {
+    hideSearchSuggestions();
   }
 });
 
@@ -5635,7 +6259,10 @@ function renderCards(filter) {
   currentFilter = filter;
   const rawQuery = document.getElementById('searchInput').value;
 
-  const list = searchProjects(ALL_REPOS, rawQuery, filter, quickFilterCats);
+  const searchPool = selectedSearchRepoId == null
+    ? ALL_REPOS
+    : ALL_REPOS.filter(repo => repo.id === selectedSearchRepoId);
+  const list = searchProjects(searchPool, rawQuery, filter, quickFilterCats);
   LAST_SEARCH_RESULTS = list;
 
   if (ALL_REPOS.length > 0) {
@@ -9376,8 +10003,10 @@ loadAllRepos().catch(err => {
       searchNow();
     };
     window.onSearchInput = () => {
+      selectedSearchRepoId = null;
       document.getElementById('searchClearBtn')
         ?.classList.toggle('visible', input.value.length > 0);
+      updateSearchSuggestions(input.value);
       clearTimeout(timer);
       timer = setTimeout(() => {
         timer = 0;
@@ -9409,6 +10038,70 @@ loadAllRepos().catch(err => {
       for (let index = 0; index < 3; index += 1) idle(next);
     };
   }
+})();
+</script>
+<script>
+(() => {
+  const sortControl = document.getElementById('blogSortControl');
+  const sortButton = document.getElementById('blogSortButton');
+  const sortLabel = document.getElementById('blogSortLabel');
+  const sortMenu = document.getElementById('blogSortMenu');
+  const cardList = document.getElementById('blogCardList');
+  if (!sortControl || !sortButton || !sortLabel || !sortMenu || !cardList) return;
+
+  const options = [...sortMenu.querySelectorAll('.blog-sort-option')];
+  const setMenuOpen = open => {
+    sortMenu.hidden = !open;
+    sortButton.setAttribute('aria-expanded', String(open));
+  };
+  const focusOption = index => options[(index + options.length) % options.length]?.focus();
+  const applySort = order => {
+    const newestFirst = order === 'latest';
+    const cards = [...cardList.querySelectorAll('.blog-card')];
+    cards.sort((a, b) => {
+      const dateA = Date.parse(a.dataset.published);
+      const dateB = Date.parse(b.dataset.published);
+      return newestFirst ? dateB - dateA : dateA - dateB;
+    });
+    cards.forEach(card => cardList.appendChild(card));
+    options.forEach(option => option.setAttribute('aria-selected', String(option.dataset.sort === order)));
+    sortLabel.textContent = newestFirst ? 'Latest' : 'Oldest';
+    setMenuOpen(false);
+  };
+
+  sortButton.addEventListener('click', () => setMenuOpen(sortMenu.hidden));
+  sortButton.addEventListener('keydown', event => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setMenuOpen(true);
+      const selectedIndex = options.findIndex(option => option.getAttribute('aria-selected') === 'true');
+      focusOption(Math.max(0, selectedIndex));
+    } else if (event.key === 'Escape' && !sortMenu.hidden) {
+      setMenuOpen(false);
+    }
+  });
+  sortMenu.addEventListener('keydown', event => {
+    const selectedIndex = options.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      focusOption(selectedIndex + (event.key === 'ArrowDown' ? 1 : -1));
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenuOpen(false);
+      sortButton.focus();
+    }
+  });
+  options.forEach(option => {
+    option.addEventListener('click', () => {
+      applySort(option.dataset.sort);
+      sortButton.focus({ preventScroll: true });
+    });
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!sortControl.contains(event.target)) setMenuOpen(false);
+  });
+
+  applySort('latest');
 })();
 </script>
 </body>
