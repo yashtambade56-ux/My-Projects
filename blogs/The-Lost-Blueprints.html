@@ -116,6 +116,12 @@ button:not(.zoom):hover,nav.top ul a:hover,.src:hover{transform:translateY(-2px)
 button:not(.zoom):active,nav.top ul a:active,.src:active{transform:translateY(0);box-shadow:none}
 button:not(.zoom):not(#wclose):hover,nav.top ul a:hover{background:var(--gold);color:var(--paper)}
 .zoom img{transition:filter .25s}.zoom:hover img,.zoom:focus-visible img{filter:brightness(1.05) contrast(1.05)}
+
+@media(max-width:640px){html{scroll-padding-top:110px}
+nav.top .wrap{display:grid;grid-template-columns:repeat(4,auto);gap:8px 6px;padding-block:10px}
+nav.top .brand{grid-column:1/-1;margin:0}
+nav.top ul{display:flex;margin:0;overflow:visible}nav.top ul li{flex:1;display:flex}
+nav.top ul a,nav.top button{display:flex;flex:1;align-items:center;justify-content:center;min-height:40px;margin:0;padding:4px 6px;font-size:.82rem;white-space:nowrap}}
 </style></head><body class="night">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="eng" width="4.5" height="4.5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" fill="#f4ead0"/><line x1="1" y1="0" x2="1" y2="4.5" stroke="#241e18" stroke-width="1.15"/></pattern>
