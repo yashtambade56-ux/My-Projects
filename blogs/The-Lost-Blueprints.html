@@ -1,4 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Lost Blueprints</title><link rel="icon" type="image/png" href="https://img.icons8.com/?size=100&id=ATbvGZq1Fp4k&format=png&color=000000">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Lost Blueprints</title>
+<meta name="description" content="The Lost Blueprints: exploring the drawings behind ancient architecture.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Lost Blueprints">
+<meta property="og:description" content="The Lost Blueprints: exploring the drawings behind ancient architecture.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Side elevation drawing of the Kailasa Temple at Ellora">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/og-image.jpg">
+<link rel="icon" type="image/png" href="https://img.icons8.com/?size=100&id=ATbvGZq1Fp4k&format=png&color=000000">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3eddf;--paper:#faf6ea;--ink:#2a2825;--soft:#625c51;--gold:#836a2e;--rule:#cbbd99;--serif:"Cormorant Garamond",Georgia,serif;--sans:"Source Sans 3",system-ui,sans-serif}
@@ -104,7 +116,7 @@ button:not(.zoom):hover,nav.top ul a:hover,.src:hover{transform:translateY(-2px)
 button:not(.zoom):active,nav.top ul a:active,.src:active{transform:translateY(0);box-shadow:none}
 button:not(.zoom):not(#wclose):hover,nav.top ul a:hover{background:var(--gold);color:var(--paper)}
 .zoom img{transition:filter .25s}.zoom:hover img,.zoom:focus-visible img{filter:brightness(1.05) contrast(1.05)}
-</style></head><body>
+</style></head><body class="night">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <pattern id="eng" width="4.5" height="4.5" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><rect width="4.5" height="4.5" fill="#f4ead0"/><line x1="1" y1="0" x2="1" y2="4.5" stroke="#241e18" stroke-width="1.15"/></pattern>
 <pattern id="wat" width="14" height="6" patternUnits="userSpaceOnUse"><path d="M1 3H10" stroke="#241e18" stroke-width=".8"/></pattern>
@@ -283,7 +295,7 @@ if(e.target===box||e.target===view){e.target.close();return}
 if(e.target.closest('a[href="#sources"]')){mark=scrollY;$('#back').hidden=false}});
 $('#back').onclick=()=>{scrollTo({top:mark});$('#back').hidden=true};
 function night(v){document.body.classList.toggle('night',v);$('#mode').setAttribute('aria-pressed',v);$('#mode').textContent=v?'Day reading':'Night reading'}
-try{night(localStorage.getItem('lb-night')==='1')}catch(e){}
+try{night(localStorage.getItem('lb-night')!=='0')}catch(e){night(true)}
 $('#mode').onclick=()=>{const v=!document.body.classList.contains('night');night(v);try{localStorage.setItem('lb-night',v?'1':'0')}catch(e){}};
 document.querySelectorAll('.plate header').forEach(e=>e.insertAdjacentHTML('afterend','<div class="hint">Swipe a drawing sideways to see all of it.</div>'));
 if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{threshold:.05});document.querySelectorAll('.plate').forEach(e=>o.observe(e))}
