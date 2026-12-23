@@ -1216,8 +1216,8 @@ html[data-theme="light"] .blog-card-copy {
   inset: 0;
   z-index: 1;
   background: linear-gradient(to bottom, transparent 60%, var(--bg-main) 100%);
-  backdrop-filter: blur(.75px);
-  -webkit-backdrop-filter: blur(.75px);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
   content: "";
   pointer-events: none;
 }
@@ -1227,7 +1227,6 @@ html[data-theme="light"] .blog-card-copy {
   height: auto;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  filter: blur(.35px);
   transform: scale(1.002);
 }
 .about-hero-copy {
@@ -2149,7 +2148,7 @@ main::-webkit-scrollbar { display: none; }
 }
 
 html[data-theme="light"] .hero-editorial {
-  background: linear-gradient(to right, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.62) 52%, rgba(255,255,255,0.22) 100%);
+  background: linear-gradient(to right, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.16) 52%, rgba(255,255,255,0.06) 100%);
 }
 html[data-theme="light"] .hero-ed-top {
   color: #f2e9e4;
@@ -6163,6 +6162,7 @@ function updateSearchSuggestions(rawQuery) {
         hideSearchSuggestions();
         renderCards(currentFilter);
         input.focus();
+        openModal(repo);
       });
 
       item.appendChild(option);
