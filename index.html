@@ -947,9 +947,23 @@ html[data-theme="light"] .blog-view-hero::before {
   position: relative;
   z-index: 5;
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  gap: 12px;
   max-width: 920px;
   margin: 0 auto 14px;
+}
+.blog-post-count {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--ts);
+  font: 500 12px 'Inter', sans-serif;
+  white-space: nowrap;
 }
 .blog-view-hero > .blog-list-controls {
   position: absolute;
@@ -1032,10 +1046,15 @@ html[data-theme="light"] .blog-view-hero::before {
   opacity: 0;
 }
 .blog-sort-option[aria-selected="true"] .blog-sort-check { opacity: 1; }
+#blogCardList {
+  display: grid;
+  gap: clamp(18px, 3vw, 28px);
+}
 .blog-card {
   position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
   max-width: 920px;
   margin: 0 auto;
   overflow: hidden;
@@ -1066,7 +1085,7 @@ html[data-theme="light"] .blog-view-hero::before {
 .blog-card-art {
   position: relative;
   z-index: 0;
-  width: calc(100% + 32px);
+  width: calc(100% + 40px);
   min-height: 250px;
   overflow: hidden;
   background: radial-gradient(ellipse at 75% 20%, rgba(197,157,83,.26), transparent 46%), linear-gradient(145deg, #24231f, #111);
@@ -1090,6 +1109,18 @@ html[data-theme="light"] .blog-view-hero::before {
   border-radius: clamp(18px, 2.3vw, 32px) 0 0 clamp(18px, 2.3vw, 32px);
   background: linear-gradient(145deg, #1f1f1f, #191919);
 }
+.blog-card--reverse .blog-card-art {
+  grid-column: 2;
+  grid-row: 1;
+  transform: translateX(-40px);
+}
+.blog-card--reverse .blog-card-copy {
+  grid-column: 1;
+  grid-row: 1;
+  padding-right: clamp(50px, 6vw, 78px);
+  padding-left: clamp(22px, 4vw, 38px);
+  border-radius: 0 clamp(18px, 2.3vw, 32px) clamp(18px, 2.3vw, 32px) 0;
+}
 .blog-card-watermark {
   --wm-fill: #1c1c1c;
   position: absolute;
@@ -1105,6 +1136,14 @@ html[data-theme="light"] .blog-view-hero::before {
 html[data-theme="light"] .blog-card-watermark {
   --wm-fill: #fbfbfb;
   color: #4a4031;
+}
+.blog-card-copy .blog-card-watermark--scene {
+  right: auto;
+  bottom: 8px;
+  left: 8px;
+  width: 70%;
+  height: 90px;
+  opacity: .24;
 }
 .blog-card-watermark svg {
   display: block;
@@ -1165,16 +1204,32 @@ html[data-theme="light"] .blog-card-watermark {
   font-weight: 600;
   transition: background .2s ease, color .2s ease;
 }
-.blog-card:hover .blog-card-link, .blog-card:focus-visible .blog-card-link {
+.blog-card:hover .blog-card-link,
+.blog-card:focus-visible .blog-card-link {
   background: var(--accent);
   color: #fff;
 }
 .blog-card-link span {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  -webkit-text-stroke: .35px currentColor;
   transition: transform .2s ease;
 }
-.blog-card:hover .blog-card-link span, .blog-card:focus-visible .blog-card-link span {
-  transform: translateX(3px);
+.blog-card:hover .blog-card-link span,
+.blog-card:focus-visible .blog-card-link span { transform: translate(2px, -2px); }
+.blog-card:not(.blog-card--scene) .blog-card-copy > .blog-card-link,
+.blog-card--scene .blog-card-copy > .blog-card-link {
+  position: absolute;
+  bottom: 28px;
+  display: flex;
+  width: max-content;
+  margin: 0;
 }
+.blog-card:not(.blog-card--scene) .blog-card-copy > .blog-card-link {
+  left: 28px;
+}
+.blog-card--scene .blog-card-copy > .blog-card-link { right: 28px; }
 html[data-theme="light"] .blog-card-art {
   background: radial-gradient(ellipse at 75% 20%, rgba(197,157,83,.35), transparent 46%), linear-gradient(145deg, #4a4031, #201d19);
 }
@@ -1199,6 +1254,16 @@ html[data-theme="light"] .blog-card-copy {
   .blog-card-copy {
     padding: 24px;
     border-radius: 0 0 28px 28px;
+  }
+  .blog-card--reverse .blog-card-copy {
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: 28px 28px 0 0;
+  }
+  .blog-card--reverse .blog-card-art {
+    grid-column: 1;
+    grid-row: 2;
+    transform: none;
   }
 }
 .about-hero-banner {
@@ -2027,6 +2092,12 @@ main::-webkit-scrollbar { display: none; }
   height: auto;
   object-fit: contain;
   display: block;
+  opacity: var(--hero-scroll-opacity, 1);
+  transition: opacity .18s ease-out;
+  will-change: opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner-img { transition: none; }
 }
 .hero::after {
   content: '';
@@ -4525,6 +4596,41 @@ html[data-theme="light"] .es {
   }
 }
 </style>
+<style>
+/* About + Blog banners: same pinned, fade-on-scroll effect as the Projects banner */
+.about-view .about-hero-banner { position: sticky; top: 0; z-index: 1; }
+#blogView { padding-top: 0; }
+#blogView .blog-view-hero { position: sticky; top: 0; z-index: 1; margin-top: 0; margin-bottom: 0; }
+
+.about-hero-banner > img:not(.about-hero-image-fade),
+.about-hero-copy,
+.blog-view-hero > img,
+.blog-view-heading {
+  opacity: var(--hero-scroll-opacity, 1);
+  transition: opacity .18s ease-out;
+}
+
+/* Page content slides up over the pinned banner */
+.about-content,
+#blogCardList {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(to bottom, transparent 0, color-mix(in srgb, var(--bg-main) 78%, transparent) 150px, var(--bg-main) 360px);
+}
+.about-content .featured-work { background: transparent; }
+#blogCardList {
+  align-content: start;
+  margin: 0 calc(0px - var(--blog-view-padding));
+  padding: 34px var(--blog-view-padding) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-banner > img,
+  .about-hero-copy,
+  .blog-view-hero > img,
+  .blog-view-heading { transition: none; }
+}
+</style>
 </head>
 <body>
 
@@ -4693,6 +4799,7 @@ html[data-theme="light"] .es {
           <div class="about-hero-rule" aria-hidden="true"></div>
         </div>
       </div>
+      <div class="about-content">
       <section id="featuredProjects" class="featured-work" aria-labelledby="featuredWorkTitle">
         <div class="featured-work-inner">
           <header class="featured-work-head featured-reveal">
@@ -5051,6 +5158,7 @@ html[data-theme="light"] .es {
           </div>
         </section>
       </section>
+      </div><!-- /.about-content -->
     </div>
     <div id="blogView" class="blog-view" style="display:none;" aria-labelledby="blogViewTitle">
       <div class="blog-view-hero">
@@ -5062,6 +5170,7 @@ html[data-theme="light"] .es {
           <p>Research, ideas and stories about the things that keep me curious.</p>
         </div>
         <div class="blog-list-controls" id="blogSortControl">
+          <span class="blog-post-count" id="blogPostCount" aria-live="polite"></span>
           <button id="blogSortButton" class="blog-sort" type="button" aria-label="Sort blog posts" aria-haspopup="listbox" aria-controls="blogSortMenu" aria-expanded="false">
             <span id="blogSortLabel">Latest</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
@@ -5411,12 +5520,67 @@ html[data-theme="light"] .es {
             </svg>
           </div>
           <p class="blog-card-meta">
-            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>23 December 2026</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>23 December 2026 -</span>
             <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>20 min read</span>
           </p>
           <h2>The Lost Blueprints</h2>
           <p>Exploring the engineering, knowledge and forgotten innovations of ancient India.</p>
-          <span class="blog-card-link">Read the story <span aria-hidden="true">→</span></span>
+          <span class="blog-card-link">Read the story <span aria-hidden="true">↗</span></span>
+        </div>
+      </a>
+      <a class="blog-card blog-card--reverse blog-card--scene" data-published="2026-12-24" href="blogs/Ai-in-farming.html" target="_blank" rel="noopener noreferrer">
+        <div class="blog-card-copy">
+          <div class="blog-card-watermark blog-card-watermark--scene" aria-hidden="true">
+            <svg viewBox="0 0 800 220" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="xMinYMax meet">
+            <path d="M0 178H800"/>
+            <path d="M70 182L-200 220" opacity=".6"/>
+            <path d="M120 182L-110 220" opacity=".6"/>
+            <path d="M169 182L-20 220" opacity=".6"/>
+            <path d="M218 182L70 220" opacity=".6"/>
+            <path d="M268 182L160 220" opacity=".6"/>
+            <path d="M318 182L250 220" opacity=".6"/>
+            <path d="M367 182L340 220" opacity=".6"/>
+            <path d="M416 182L430 220" opacity=".6"/>
+            <path d="M466 182L520 220" opacity=".6"/>
+            <path d="M516 182L610 220" opacity=".6"/>
+            <path d="M565 182L700 220" opacity=".6"/>
+            <path d="M614 182L790 220" opacity=".6"/>
+            <path d="M664 182L880 220" opacity=".6"/>
+            <path d="M714 182L970 220" opacity=".6"/>
+            <path d="M763 182L1060 220" opacity=".6"/>
+            <path transform="translate(22 178) scale(1)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path transform="translate(58 178) scale(1.25)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path transform="translate(96 178) scale(0.9)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path transform="translate(132 178) scale(1.15)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path transform="translate(518 178) scale(1)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path transform="translate(554 178) scale(1.2)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path transform="translate(590 178) scale(0.9)" d="M0 0V-34M0-10C-10-10-18-17-20-27-9-26-2-20 0-10M0-18C9-19 17-26 19-36 8-35 1-28 0-18M0-27C-7-29-12-35-12-43-4-40 0-35 0-27M0-34C1-41 5-46 11-48 11-41 7-36 0-34"/>
+            <path d="M36 126v-10h10M70 116h10v10M80 172v10H70M46 182H36v-10"/><text x="36" y="108" fill="currentColor" stroke="none" font-family="Inter, sans-serif" font-size="12" font-weight="600">AI · HEALTHY 98%</text>
+            <circle cx="232" cy="146" r="36"/><circle cx="232" cy="146" r="29"/><circle cx="232" cy="146" r="11"/><circle cx="232" cy="146" r="3"/>
+            <circle cx="232" cy="146" r="32.5" stroke-width="7" stroke-dasharray="3 7.21" stroke-linecap="butt"/>
+            <circle cx="346" cy="160" r="22"/><circle cx="346" cy="160" r="15"/><circle cx="346" cy="160" r="7"/><circle cx="346" cy="160" r="3"/>
+            <circle cx="346" cy="160" r="18.5" stroke-width="7" stroke-dasharray="3 5.30" stroke-linecap="butt"/>
+            <path d="M188 146a44 44 0 0 1 86-12M322 148a26 26 0 0 1 49 2"/>
+            <path d="M205 108L212 52H278L292 112M200 52H290M208 44H280L290 52M245 52V110M274 138H322M290 110H366L372 140M292 112L274 138M330 110V72h8v38M352 118v16M358 118v16M364 118v16"/>
+            <circle cx="372" cy="124" r="3"/><path d="M230 110c0-9 4-15 10-15s9 6 9 15M237 95a7 7 0 1 1 1 0"/>
+            <path d="M455 50c0-12 10-18 25-18s25 6 25 18l-8 10h-34zM455 48L420 40M505 48L540 40M420 40v-8M540 40v-8M464 60l-8 18M496 60l8 18M448 78h16M496 78h16"/>
+            <ellipse cx="420" cy="30" rx="28" ry="3"/><ellipse cx="540" cy="30" rx="28" ry="3"/><circle cx="480" cy="52" r="6"/>
+            <path d="M466 68L440 140M480 68v72M494 68l26 72" stroke-dasharray="2 8"/>
+            <path d="M624 178v-44l30-24 30 24v44M646 178v-22h16v22M634 140h10v10h-10zM698 178V100a16 14 0 0 1 32 0v78M698 108h32M698 130h32M698 154h32"/>
+            <path d="M756 178l10-70 10 70M760 154h12M762 134h8M752 90a20 20 0 0 1 28 0M758 98a11 11 0 0 1 16 0"/><circle cx="766" cy="107" r="3"/>
+            <circle cx="655" cy="42" r="16"/><path d="M655 14v-8M655 70v8M627 42h-8M683 42h8M635 22l-6-6M675 62l6 6M675 22l6-6M635 62l-6 6"/>
+            </svg>
+          </div>
+          <p class="blog-card-meta">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>24 December 2026 -</span>
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>3 min read</span>
+          </p>
+          <h2>AI in Farming</h2>
+          <p>How artificial intelligence is changing the way we grow food.</p>
+          <span class="blog-card-link">Read the story <span aria-hidden="true">↗</span></span>
+        </div>
+        <div class="blog-card-art">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Plowing%20the%20land%20in%20India%20-%20modern%20and%20traditional.jpg?width=1200" alt="A tractor and an ox team plough neighbouring fields in India" loading="lazy" decoding="async">
         </div>
       </a>
       </div>
@@ -5750,6 +5914,7 @@ function bootAfterFetch() {
   updateStats();
   preloadAllImages();
   logManualTemplates();
+  openSharedProject();
 }
 
 // Prints a ready-to-paste REPO_OVERRIDES block in the browser console
@@ -6445,6 +6610,10 @@ function setPage(page, el) {
   }
   const mainEl = document.querySelector('main');
   if (mainEl) mainEl.scrollTop = 0;
+  syncHeroImageFade();
+  const pageUrl = new URL(window.location.href);
+  pageUrl.hash = page === 'projects' ? '' : page;
+  if (pageUrl.href !== window.location.href) window.history.replaceState(null, '', pageUrl);
 }
 
 function moveTopNavIndicator(el) {
@@ -6557,6 +6726,45 @@ function cardClick(el, repoId) {
   }, 160);
 }
 
+/* ─── SHAREABLE PROJECT LINKS (?project=repo-name) ─── */
+// Repo name from the GitHub URL, so featured cards (which use display titles) get the same link
+function projectKey(r) {
+  const match = /github\.com\/[^/]+\/([^/?#]+)/i.exec(r.url || '');
+  return match ? match[1] : r.name;
+}
+
+function projectUrl(key) {
+  const url = new URL(window.location.href);
+  if (key) url.searchParams.set('project', key);
+  else url.searchParams.delete('project');
+  url.hash = '';
+  return url.href;
+}
+
+// Keeps the address bar in step with the open popup
+function setProjectInAddress(key) {
+  const url = new URL(projectUrl(key));
+  url.hash = window.location.hash;
+  window.history.replaceState(null, '', url);
+}
+
+// Runs once, after the projects have loaded
+let sharedProjectHandled = false;
+function openSharedProject() {
+  if (sharedProjectHandled) return;
+  sharedProjectHandled = true;
+  const wanted = new URL(window.location.href).searchParams.get('project');
+  if (!wanted) return;
+  const key = wanted.toLowerCase();
+  const repo = ALL_REPOS.find(r => r.name.toLowerCase() === key)
+    || ALL_REPOS.find(r => projectKey(r).toLowerCase() === key);
+  if (repo) openModal(repo);
+  else {
+    setProjectInAddress('');
+    setTimeout(() => showToast('Project not found. It may have been renamed or removed.', 5000), 4600); // after the loader
+  }
+}
+
 /* ─── MODAL ─── */
 // The set of possible document types shown in the "Documents" dropdown.
 // Only entries that actually exist in a repo's `docs` object (from
@@ -6660,6 +6868,9 @@ function openModal(r) {
     codeBtn.style.display = 'none';
   }
 
+  const key = projectKey(r);
+  setProjectInAddress(key);
+
   // Documents dropdown (Certificate / PPT / Report / Video) — hackathon
   // projects only, and only shown at all when at least one doc file
   // has actually been added for this repo.
@@ -6687,6 +6898,7 @@ function closeModal() {
   const overlay = document.getElementById('modalOverlay');
   if (!overlay.classList.contains('open')) return;
   overlay.classList.remove('open');
+  setProjectInAddress('');
 
   const main = document.querySelector('main');
   if (modalScrollState) {
@@ -6856,7 +7068,7 @@ function bootProfile() {
   document.getElementById('spLinkedinHandle').textContent = 'yash-tambade';
   document.getElementById('spInstagram').href  = s.instagram;
   document.getElementById('spEmail').href      = gmailUrl;
-  document.getElementById('hireBtn').onclick   = () => openLink(gmailUrl);
+  document.getElementById('hireBtn').onclick   = () => { window.open('hireme.html', '_blank'); };
 }
 
 function bootSkills() {
@@ -6963,6 +7175,10 @@ themeToggleBtn.addEventListener('click', () => {
   localStorage.setItem('yt_theme', next);
   applyTheme(next, true);
 });
+window.addEventListener('storage', event => {
+  if (event.key !== 'yt_theme' && event.key !== null) return;
+  applyTheme(event.newValue === 'light' ? 'light' : 'dark', false);
+});
 
 (function initHeroTyping() {
   const titleEl = document.querySelector('.hero-ed-title');
@@ -7011,11 +7227,36 @@ themeToggleBtn.addEventListener('click', () => {
 
 const mainScrollEl = document.querySelector('main');
 const backToTopBtn = document.getElementById('backToTopBtn');
-if (mainScrollEl && backToTopBtn) {
+const heroBannerImg = document.querySelector('.hero-banner-img');
+let heroFadeFrame = 0;
+function syncHeroImageFade() {
+  if (!mainScrollEl) return;
+  const banners = [
+    heroBannerImg,
+    document.querySelector('.about-hero-banner'),
+    document.querySelector('.blog-view-hero')
+  ];
+  banners.forEach(banner => {
+    if (!banner) return;
+    const hero = banner === heroBannerImg ? banner.parentElement : banner;
+    const heroHeight = hero.offsetHeight;
+    const fadeProgress = heroHeight ? Math.min(mainScrollEl.scrollTop / heroHeight, 1) : 0;
+    banner.style.setProperty('--hero-scroll-opacity', (1 - fadeProgress).toFixed(3));
+  });
+}
+if (mainScrollEl) {
   mainScrollEl.addEventListener('scroll', () => {
-    backToTopBtn.classList.toggle('visible', mainScrollEl.scrollTop > 300);
+    if (backToTopBtn) backToTopBtn.classList.toggle('visible', mainScrollEl.scrollTop > 300);
+    if (!heroFadeFrame) {
+      heroFadeFrame = requestAnimationFrame(() => {
+        heroFadeFrame = 0;
+        syncHeroImageFade();
+      });
+    }
   }, { passive: true });
-  backToTopBtn.addEventListener('click', () => {
+  syncHeroImageFade();
+  window.addEventListener('resize', syncHeroImageFade, { passive: true });
+  backToTopBtn?.addEventListener('click', () => {
     mainScrollEl.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
@@ -7046,6 +7287,13 @@ document.addEventListener('click', event => {
 });
 mobileQuery.addEventListener('change', closeMobileSidebars);
 syncSidebarsBtn();
+
+const pageFromHash = () => {
+  const page = window.location.hash.slice(1);
+  return ['projects', 'about', 'blog'].includes(page) ? page : 'projects';
+};
+if (window.location.hash) setPage(pageFromHash());
+window.addEventListener('hashchange', () => setPage(pageFromHash()));
 
 requestAnimationFrame(() => {
   moveNavIndicator(document.querySelector('.nav-item.active'));
@@ -10047,9 +10295,15 @@ loadAllRepos().catch(err => {
   const sortLabel = document.getElementById('blogSortLabel');
   const sortMenu = document.getElementById('blogSortMenu');
   const cardList = document.getElementById('blogCardList');
-  if (!sortControl || !sortButton || !sortLabel || !sortMenu || !cardList) return;
+  const blogPostCount = document.getElementById('blogPostCount');
+  if (!sortControl || !sortButton || !sortLabel || !sortMenu || !cardList || !blogPostCount) return;
 
   const options = [...sortMenu.querySelectorAll('.blog-sort-option')];
+  const updateBlogCount = () => {
+    const count = cardList.querySelectorAll('.blog-card').length;
+    blogPostCount.textContent = `${count} ${count === 1 ? 'post' : 'posts'}`;
+  };
+  updateBlogCount();
   const setMenuOpen = open => {
     sortMenu.hidden = !open;
     sortButton.setAttribute('aria-expanded', String(open));
@@ -10058,12 +10312,27 @@ loadAllRepos().catch(err => {
   const applySort = order => {
     const newestFirst = order === 'latest';
     const cards = [...cardList.querySelectorAll('.blog-card')];
+    const previousPositions = new Map(cards.map(card => [card, card.getBoundingClientRect()]));
     cards.sort((a, b) => {
       const dateA = Date.parse(a.dataset.published);
       const dateB = Date.parse(b.dataset.published);
       return newestFirst ? dateB - dateA : dateA - dateB;
     });
     cards.forEach(card => cardList.appendChild(card));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cards.forEach(card => {
+        const previous = previousPositions.get(card);
+        const current = card.getBoundingClientRect();
+        const x = previous.left - current.left;
+        const y = previous.top - current.top;
+        if (x || y) {
+          card.animate(
+            [{ translate: `${x}px ${y}px` }, { translate: '0 0' }],
+            { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' }
+          );
+        }
+      });
+    }
     options.forEach(option => option.setAttribute('aria-selected', String(option.dataset.sort === order)));
     sortLabel.textContent = newestFirst ? 'Latest' : 'Oldest';
     setMenuOpen(false);
