@@ -133,7 +133,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
       <input class="honey" name="_honey" tabindex="-1" autocomplete="off">
       <input type="hidden" name="_template" value="table">
       <button type="submit" class="send" id="send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span id="sendText">Send message</span> &rarr;</button>
-      <div class="send-progress" id="sendProgress" role="progressbar" aria-label="Sending email" aria-valuetext="Sending your message" hidden><span></span></div>
+      <div class="send-progress" id="sendProgress" role="progressbar" aria-label="Sending email" aria-valuetext="Sending your message. This may take 1 to 2 minutes." hidden><span></span></div>
       <p id="note" role="status" aria-live="polite"></p>
     </form>
     <div class="links">
@@ -1434,7 +1434,7 @@ form.addEventListener('submit', async e => {
   form.setAttribute('aria-busy', 'true');
   sendProgress.hidden = false;
   sendText.textContent = 'Sending…';
-  say('');
+  say('Sending your email. This may take 1–2 minutes. Please keep this page open.');
   try {
     const res = await fetch('https://formsubmit.co/ajax/927126338f5f11bb48549acbcc46b092', {
       method: 'POST',
