@@ -30,7 +30,8 @@ canvas{position:absolute;left:0;top:0;display:block;pointer-events:none}
 .nav{position:absolute;z-index:4;left:0;right:0;top:0;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,2vw,34px)}
 .nav-start,.nav-actions{display:flex;align-items:center;gap:20px}
 .nav-actions{gap:14px}
-.brand{font-weight:700;font-size:19px;letter-spacing:-.02em}
+.brand{border:0;padding:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:19px;letter-spacing:-.02em;cursor:pointer}
+.brand:hover{color:var(--accent)}
 .credit{font-size:13px;color:var(--muted);text-decoration:none}
 .credit:hover{color:var(--ink)}
 .nav-control{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 20px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);font:inherit;font-size:13px;font-weight:600;text-decoration:none;white-space:nowrap;cursor:pointer}
@@ -112,7 +113,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
   <header class="nav">
     <div class="nav-start">
       <a class="nav-control back-btn" href="index.html">← Back</a>
-      <span class="brand">Contact me</span>
+      <button class="brand" id="launchRocket" type="button" aria-label="Contact me — launch the rocket">Contact me</button>
     </div>
     <div class="nav-actions">
       <button class="nav-control theme-toggle" id="themeToggle" type="button" aria-pressed="false">Dark mode</button>
@@ -1370,10 +1371,15 @@ const palette = () => currentTheme === 'dark'
 const knobs = { speed:1, hand:1, countdown:3, thrust:1, flameLength:1, deluge:1, smoke:1, smokeLife:1, vapour:1, wind:1, swirl:1 };
 
 const statusEl = document.getElementById('status');
+let demoLaunchActive = false;
 const stage = createStage(host, document.getElementById('back'), document.getElementById('front'), {
   palette: palette(), knobs, make: rocket, gap: 1.5,
   cell: window.innerWidth > 1400 ? Math.max(8, Math.min(10, Math.round(window.innerHeight / 95))) : 8,
-  onStatus: s => { statusEl.textContent = s; }
+  onStatus: s => {
+    statusEl.textContent = demoLaunchActive && s === 'Message delivered · next rocket rising'
+      ? 'Demo launch successful'
+      : s;
+  }
 });
 window.addEventListener('storage', event => {
   if (event.key !== 'yt_theme' && event.key !== null) return;
@@ -1410,12 +1416,15 @@ if (LINKEDIN_URL) linkedin.href = LINKEDIN_URL;
 else linkedin.addEventListener('click', e => { e.preventDefault(); say('Add your profile link to LINKEDIN_URL in this file.', 'bad'); });
 document.getElementById('github').href = GITHUB_URL;
 
-function launch() {
+function launch(isDemo = false) {
+  demoLaunchActive = isDemo;
   stage.poke(0, 0);
   /* on a phone the rocket sits below the form, so bring it into view */
   if (window.matchMedia('(max-width: 860px)').matches)
     window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
 }
+
+document.getElementById('launchRocket').addEventListener('click', () => launch(true));
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
