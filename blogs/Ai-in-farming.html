@@ -1,0 +1,171 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI in Farming</title>
+<meta name="description" content="How artificial intelligence is changing the way we grow food. By Yash Tambade."><meta name="author" content="Yash Tambade">
+<meta property="og:type" content="article"><meta property="og:title" content="AI in Farming"><meta property="og:description" content="How AI is changing the way we grow food."><meta property="og:image" content="https://commons.wikimedia.org/wiki/Special:FilePath/Plowing%20the%20land%20in%20India%20-%20modern%20and%20traditional.jpg?width=1200">
+<link rel="icon" type="image/png" href="https://img.icons8.com/?size=100&amp;id=C4Z1PN6y2APz&amp;format=png&amp;color=000000">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500&family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1efe6;--ink:#20231f;--green:#1f3d2b;--olive:#646a3f;--line:#c9c5b2;--soft:#e5e1d0;--s:'Fraunces',Georgia,serif;--m:'IBM Plex Mono',monospace}
+[data-theme=dark]{--bg:#141914;--ink:#e6e3d6;--green:#a9c29c;--olive:#b4b58a;--line:#384036;--soft:#1e251e}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 'Instrument Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,.big{font-family:var(--s);font-weight:300;line-height:1.05}h2{font-size:clamp(2.1rem,5vw,4rem);margin-bottom:1.5rem}h3{font-size:1.9rem;margin-bottom:.6rem}
+a{color:var(--green)}p{margin-bottom:1rem}button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:.35rem .8rem;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}button:hover{transform:translateY(-2px);box-shadow:0 4px 12px #0002}button:active{transform:translateY(0) scale(.98)}:focus-visible{outline:3px solid #b08d3c}
+.m,figcaption,nav{font:.75rem/1.6 var(--m)}
+#bar{position:fixed;top:0;left:0;height:3px;background:#b08d3c;z-index:9;width:0}
+nav{position:sticky;top:0;z-index:8;background:var(--bg);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:.7rem 4vw;gap:1rem}
+nav ul{display:flex;gap:1.4rem;list-style:none;padding:0;align-items:center}nav a{text-decoration:none;color:var(--ink)}nav a.on{border-bottom:2px solid var(--green)}#menu{display:none}
+header{position:relative;min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:6vh 6vw;color:#fff;background:#1f3d2b}
+header figure{position:absolute;inset:0}header figure .ph,header img{height:100%!important;width:100%;object-fit:cover}
+header:after{content:'';position:absolute;inset:0;background:linear-gradient(#0002 30%,#08120bee);pointer-events:none}
+header>div{position:relative;z-index:1}header h1{font-size:clamp(3.6rem,13vw,11rem)}header figcaption{position:absolute;top:8px;right:12px;z-index:2;color:#fff;background:#0008;padding:0 6px}header a{color:#fff}
+section{padding:6rem 6vw;max-width:1280px;margin:auto;border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:center}.flip>:first-child{order:2}
+.drop:first-letter{float:left;font:5.2rem/.85 var(--s);padding:.4rem .6rem 0 0;color:var(--green)}
+img{display:block;width:100%;height:440px;object-fit:cover;cursor:zoom-in}figure{margin:0}figcaption{opacity:.8;padding-top:.4rem}
+.ph{height:320px;display:grid;place-content:center;text-align:center;padding:1rem;border:1px dashed var(--olive);background:repeating-linear-gradient(100deg,var(--soft) 0 18px,var(--bg) 18px 20px);font:.75rem var(--m);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--green)}.steps button{border:0;text-align:left;padding:1.2rem .8rem}.steps button[aria-pressed=true]{background:var(--soft)}.steps svg{width:48px;height:48px;display:block;fill:none;stroke:var(--green);stroke-width:2}
+#detail{font:1.6rem/1.4 var(--s);padding:1.5rem 0}
+.use{padding:3.5rem 0;border-top:1px solid var(--line)}.wide{display:block}.wide>div{columns:2 300px;margin-top:1rem}.narrow{grid-template-columns:2fr 3fr}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:3rem 2rem}.stats>div{border-top:1px solid var(--ink);padding-top:.5rem}.big{font-size:4.5rem;color:var(--green)}
+.meter{height:26px;background:var(--soft);margin:.4rem 0 1rem}.meter i{display:block;height:100%;background:var(--green)}
+.dark{max-width:none;background:#1c241d;color:#e9e5d5}.dark ol{list-style:none;padding:0;columns:2 340px}.dark li{break-inside:avoid;border-top:1px solid #566051;padding:1rem 0}
+details{border-top:1px solid var(--line);padding:.8rem 0;overflow-wrap:anywhere}summary{cursor:pointer}
+footer{padding:4rem 6vw;background:var(--green);color:var(--bg)}footer a{color:inherit;margin-right:1rem}
+#lb{position:fixed;inset:0;margin:auto;border:0;background:#0b100cf5;color:#fff;width:100%;height:100%;max-width:none;max-height:none;padding:2rem;text-align:center}#lb img{height:75%;object-fit:contain;cursor:default}
+#disclaimer{width:min(90vw,560px);max-width:none;max-height:90vh;overflow:auto;margin:auto;padding:2rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
+#disclaimer::backdrop{background:#08120ccc;backdrop-filter:blur(3px)}
+.disclaimer-icon{width:64px;height:64px;object-fit:contain;margin:0 auto 1rem;cursor:default}
+#disclaimer h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:1rem}#disclaimer p{margin-bottom:1.5rem}
+.disclaimer-actions{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap}.disclaimer-actions form{margin:0}
+html:has(dialog[open]){overflow:hidden}
+#source-dialog{width:min(90vw,800px);max-width:none;max-height:85vh;overflow:hidden;margin:auto;padding:1.5rem;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+#source-dialog[open]{display:flex;flex-direction:column}
+#source-dialog::backdrop{background:#08120ccc;backdrop-filter:blur(3px)}
+#source-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:0}
+.source-entry{list-style:none;border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}
+.source-entry h3{font-size:1.25rem;margin-bottom:.3rem}.source-entry h3 a{color:inherit;text-decoration:none}.source-entry h3 a:hover{text-decoration:underline}.source-entry p{margin-bottom:.3rem}
+#source-dialog form{text-align:right;margin-top:1rem}
+#source-dialog .source-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+#source-dialog .source-dialog-head{flex:0 0 auto}
+#source-dialog .source-dialog-head h2{margin-bottom:0}
+#source-dialog .source-dialog-head form{margin:0}
+#source-dialog .source-close{font-size:1.4rem;line-height:1;padding:.3rem .65rem}
+#source-dialog>form:last-child{flex:0 0 auto}
+#top{position:fixed;right:16px;bottom:16px;background:var(--bg);display:none;z-index:7}
+.js .rv{opacity:0;transform:translateY(20px);transition:.7s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:760px){.two,.narrow{grid-template-columns:1fr}.flip>:first-child{order:0}.steps{grid-template-columns:1fr 1fr}section{padding:4rem 6vw}img{height:300px}#menu{display:block}nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);flex-direction:column;padding:1rem}nav ul.open{display:flex}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}button:hover,button:active{transform:none}}
+</style></head><body>
+<div id="bar"></div>
+<nav aria-label="Main"><span><b>FIELD NOTES</b> &nbsp;ARTICLE / 002</span><button id="menu" aria-expanded="false">Menu</button><ul id="nl"><li><a href="#intro">Contents</a></li><li><a href="#sources">Research</a></li><li><a href="#about">About</a></li><li><button id="theme">Theme</button></li></ul></nav>
+<main id="story">
+<header><figure data-img="0"></figure><div><p class="m">AI / AGRICULTURE / TECHNOLOGY</p><h1>AI IN FARMING</h1><p style="max-width:36rem;font-size:1.25rem">From predicting the weather to detecting weeds, how artificial intelligence is transforming agriculture.</p><p class="m">By Yash Tambade | 25 December 2026 | <span id="rt"></span> min read</p><a class="m" href="#intro">Scroll to begin ↓</a></div></header>
+<section id="contents" class="m"><b>CONTENTS</b><p id="toc"></p></section>
+<section id="intro" data-t="Introduction" class="two"><div><h2>A new way of growing food</h2><p class="drop">Farming feeds everyone, yet farmers face changing weather, soil problems, pests and crop disease. Traditional farming relies on experience, and water, fertiliser and pesticide are often applied evenly across a field even when only parts of it need them.</p><p>AI-powered applications can help with weather prediction, crop recommendations, disease detection, pest monitoring, irrigation management, soil analysis and market information. They do not replace a farmer’s experience. They add evidence to it.</p></div><figure data-img="1"></figure></section>
+<section id="how" data-t="How it works"><h2>How does AI actually help farmers?</h2><div class="steps" id="steps"></div><p id="detail" aria-live="polite"></p></section>
+<section id="uses" data-t="Uses"><h2>Where AI is used in farming</h2><div id="ul"></div></section>
+<section id="cases" data-t="Case studies"><h2>AI is already working in the field</h2>
+<article class="use two"><div><h3>John Deere: See &amp; Spray</h3><p>Boom-mounted cameras and onboard machine learning tell weeds from crops and trigger individual nozzles, instead of spraying the whole field uniformly.</p><p>In 2025 it covered more than 5 million acres. Customers reduced non-residual herbicide use by an average of nearly 50%, saving nearly 31 million gallons of herbicide mix.</p><a target="_blank" rel="noopener" href="https://www.deere.com/en/news/all-news/see-spray-technology-across-5-million-acres/">John Deere release, November 2025</a></div><figure data-img="2"></figure></article>
+<article class="use two flip"><div><h3>National Pest Surveillance System, India</h3><p>Launched on 15 August 2024, the system uses AI and machine learning to support pest identification and give crop protection advice through a mobile app and portal.</p><p>A government note reports 66 crops, over 432 pests and more than 10,000 extension workers.</p><a target="_blank" rel="noopener" href="https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026214789901.pdf#page=5">PIB, February 2026, p. 5</a></div><figure data-img="3"></figure></article>
+<article class="use two"><div><h3>CropX: smart soil monitoring</h3><p>Soil sensors and data analytics help farmers manage irrigation and crop decisions, with the aim of saving water and reducing waste.</p><a target="_blank" rel="noopener" href="https://cropx.com/">CropX website</a></div><figure data-img="4"></figure></article>
+<article class="use two flip"><div><h3>AI for small farmers</h3><p>The World Bank describes “small AI” that runs on basic smartphones and can give local advice on sowing, pest management and applying for government support.</p><p class="m">Source: World Bank, “Small AI Transforms Farming in India”, August 2026.</p></div><figure data-img="5"></figure></article></section>
+<section id="data" data-t="Numbers"><h2>The numbers behind the technology</h2><div class="stats" id="stats"></div>
+<h3 style="margin-top:4rem">Non-residual herbicide use, 2025</h3><p class="m">Conventional spraying: Index 100</p><div class="meter"><i style="width:100%"></i></div><p class="m">Targeted spraying: About 50 (nearly 50% reduction; company-reported)</p><div class="meter"><i style="width:50%"></i></div></section>
+<section id="limits" class="dark" data-t="Limits"><h2>The technology is not perfect ?</h2><ol>
+<li><h3>01 Cost</h3>Machinery, sensors, software and maintenance are expensive. Savings are not automatic: research on See &amp; Spray finds it pays off only above a certain level of herbicide spending.</li>
+<li><h3>02 Connectivity</h3>Many rural areas have limited internet and infrastructure.</li>
+<li><h3>03 Data quality</h3>Missing data and bad sensor readings can produce poor recommendations.</li>
+<li><h3>04 Local accuracy</h3>Weather, light, soil, crop stage and region all affect accuracy. In India, dispersed farmland and disconnected data systems make scaling harder.</li>
+<li><h3>05 Accessibility</h3>Small farmers need affordable, simple, local-language tools.</li>
+<li><h3>06 Trust</h3>Farmers should understand recommendations and keep control of decisions.</li></ol><figure data-img="6"></figure></section>
+<section id="future" data-t="Future" class="two"><div><h2>What could the future look like?</h2><p>AI may move from giving advice towards machines that detect problems and carry out field work with far less human input. Possibilities include:</p><ul><li>Autonomous agricultural machinery</li><li>More accurate crop monitoring</li><li>AI-powered irrigation</li><li>Better pest prediction</li><li>Regional agricultural intelligence</li><li>Affordable apps for small farmers</li></ul><p>Success depends on affordability and reliable data.</p></div><figure data-img="7"></figure></section>
+<section id="end" data-t="Conclusion"><h2>The future of farming is intelligent</h2><p style="font:1.5rem/1.6 var(--s)">AI is already delivering measurable results in farming. Targeted spraying, pest surveillance and crop monitoring are examples. The largest gains so far have gone to well-resourced farms. Whether AI reaches smallholders will depend on affordability, reliable field accuracy and better data. The strongest approach pairs AI with farmer knowledge, using it as decision support rather than a replacement.</p><figure data-img="8"></figure></section>
+</main>
+<section id="sources"><h2>Research / sources</h2><div id="refs"></div></section>
+<section id="about"><h3>About</h3><p>Field Notes explores how technology is changing farming, from everyday tools to new ideas shaping the future of agriculture.</p><button id="copy">Copy article link</button> <span id="msg" role="status"></span></section>
+<footer><h3><strong>FIELD NOTES / 002</strong></h3><p>AI IN FARMING</p><p>Exploring how artificial intelligence is changing the way we grow food.</p><p>Written and developed by Yash Tambade.</p><a href="https://myprojects-yash.vercel.app/#blog">Archive homepage</a><a href="#">Back to top</a></footer>
+<button id="top" aria-label="Back to top">↑ Top</button>
+<dialog id="lb" aria-label="Image viewer"><img alt=""><p></p><button id="pv">Previous</button> <button id="nx">Next</button> <button id="cl">Close</button></dialog>
+<dialog id="disclaimer" aria-labelledby="disclaimer-title" aria-describedby="disclaimer-copy"><img class="disclaimer-icon" src="https://img.icons8.com/?size=100&amp;id=EggHJUeUuU6C&amp;format=png&amp;color=000000" alt=""><h2 id="disclaimer-title">Disclaimer</h2><p id="disclaimer-copy">This article is for informational and educational purposes only and does not constitute professional agricultural, financial, or legal advice. Farming outcomes vary by region, soil, and climate. Consult a local agricultural extension officer or certified agronomist before making decisions about crops, pesticides, or equipment investments.</p><div class="disclaimer-actions"><button type="button" id="show-sources">View source links</button><form method="dialog"><button autofocus>Continue</button></form></div></dialog>
+<dialog id="source-dialog" aria-labelledby="source-title"><div class="source-dialog-head"><h2 id="source-title" tabindex="-1" autofocus>Research sources</h2><form method="dialog"><button class="source-close" aria-label="Close source links">×</button></form></div><ol id="source-list"></ol><form method="dialog"><button>Close sources</button></form></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];document.documentElement.classList.add('js');
+// [Commons file name or image URL, caption, credit, source URL, source label].
+const P=[
+['Plowing the land in India - modern and traditional.jpg','A tractor and an ox team plough neighbouring fields in India'],
+['A farmer in Kerala 06.jpg','A farmer in Kerala','Satdeep Gill'],
+['John Deere crop sprayer - geograph.org.uk - 2950201.jpg','A John Deere crop sprayer (illustrative, not confirmed as See & Spray)'],
+['https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Cotton_Farmer_From_Haryana.jpg/1920px-Cotton_Farmer_From_Haryana.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20170106051721','A cotton farmer from Haryana','','https://commons.wikimedia.org/wiki/File:Cotton_Farmer_From_Haryana.jpg'],
+['https://images.openai.com/static-rsc-4/thNPwsPUOxgZjt0zXTGbiZE7_t7EL0aVTHGRaLqh1UvDe4uP8QO4IcRPEQbHh1Jn9YKeUeEy1qho4iH_PmfMdzO7H3afmQXeOcrnUE9FxSNFHp6VJamNOUEfxMQjQyjLYPIpbs67U0S1ZBsmx077_xO3rapbjsyzuD26tFL_xaxWx9kBRH_YFl-devIUfocD?purpose=fullsize','CropX smart soil monitoring sensor','','https://cropx.com/wp-content/uploads/2026/07/CropX-Sensor-Vertex-Brochure-v2-RGB-A4.pdf','CropX image source'],
+['https://www.worldbank.org/en/news/feature/2026/08/27/media_1744651a6275e9883138d9d3ae6dc83fc402bc1b8.avif?width=2000&format=webply&optimize=medium','Small AI transforms farming in India','','https://www.worldbank.org/en/news/feature/2026/08/27/small-ai-transforms-farming-in-india','World Bank image source'],
+['Farmer sprays defoliant on fields in Batesville, Texas (50238856926).jpg','Conventional spraying on cotton in Texas'],
+['DJI Agriculture, Agritechnica 2023, Hanover (P1160331).jpg','DJI agricultural technology at Agritechnica 2023','CC BY-SA 4.0'],
+['Plowing the land in India - modern and traditional.jpg','Old and new methods, side by side'],
+['https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Looming_Storms_over_farmland.jpg/1920px-Looming_Storms_over_farmland.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20230423071749','Storm clouds gather over farmland','','https://commons.wikimedia.org/wiki/File:Looming_Storms_over_farmland.jpg'],
+['https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Mustard_and_sugarcane_fields.jpg/1920px-Mustard_and_sugarcane_fields.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251215092832','Mustard and sugarcane fields','','https://commons.wikimedia.org/wiki/File:Mustard_and_sugarcane_fields.jpg'],
+['https://upload.wikimedia.org/wikipedia/commons/d/da/Healthy_and_unhealthy_leaf.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled&_=20210503134155','A healthy leaf beside a diseased leaf','','https://commons.wikimedia.org/wiki/File:Healthy_and_unhealthy_leaf.png'],
+['https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Drought_Mitigation_-_Reiter_Berry_Farms_-_Wireless_Irrigation_monitoring_Network_%2820150827-NRCS-LSC-0258%29.jpg/1920px-Drought_Mitigation_-_Reiter_Berry_Farms_-_Wireless_Irrigation_monitoring_Network_%2820150827-NRCS-LSC-0258%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20260301183526','Wireless irrigation monitoring at a berry farm','','https://commons.wikimedia.org/wiki/File:Drought_Mitigation_-_Reiter_Berry_Farms_-_Wireless_Irrigation_monitoring_Network_(20150827-NRCS-LSC-0258).jpg'],
+['https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Agricultural_drone_spraying_on_paddy_field.jpg/1920px-Agricultural_drone_spraying_on_paddy_field.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20251126161334','An agricultural drone spraying a paddy field','','https://commons.wikimedia.org/wiki/File:Agricultural_drone_spraying_on_paddy_field.jpg'],
+['https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Drone_in_Soybean_Field_%2848750573146%29.jpg/1920px-Drone_in_Soybean_Field_%2848750573146%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20191025015701','A drone monitoring a soybean field','','https://commons.wikimedia.org/wiki/File:Drone_in_Soybean_Field_(48750573146).jpg']];
+const U=[['Weather prediction','AI can analyse weather data to help anticipate rainfall, temperature changes and extreme events, so farmers can better time sowing, irrigation and harvest.'],['Crop recommendations','By combining soil information, weather conditions and historical farm data, AI can suggest suitable crops and planting times.'],['Disease detection','Computer vision examines leaf photographs for signs of possible disease. A suspected diagnosis is a prompt to check, not a final verdict.'],['Smart irrigation','Sensors and weather data help estimate when and how much water, and fertiliser, a crop needs.'],['Weed detection and targeted spraying','Cameras distinguish weeds from crops, so herbicide can be aimed where the weeds are.'],['Soil and crop monitoring','Satellite imagery, drones and field sensors track growth, soil conditions and variation across a field.']];
+$('#ul').innerHTML=U.map((u,i)=>`<article class="use ${['two','wide','two flip','two narrow','wide','two flip narrow'][i]}"><div><h3>0${i+1} ${u[0]}</h3><p>${u[1]}</p></div><figure data-img="${i+9}"></figure></article>`).join('');
+const ph=t=>{const d=document.createElement('div');d.className='ph';d.textContent=t;return d};
+const url=(f,w)=>f.startsWith('http')?f:'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+$$('[data-img]').forEach(g=>{const[f,c,a,sourceUrl,sourceLabel]=P[g.dataset.img];if(!f){g.append(ph(c));return}
+const i=new Image();i.alt=c;i.loading=g.dataset.img==0?'eager':'lazy';i.onerror=()=>i.replaceWith(ph('Image unavailable: '+c));i.src=url(f,1600);i.tabIndex=0;g.append(i);
+const source=sourceUrl||(f.startsWith('http')?f:`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}`);
+g.insertAdjacentHTML('beforeend',`<figcaption>${c}. ${a||''} <a target="_blank" rel="noopener" href="${source}">${sourceLabel||'Credit and licence: Wikimedia Commons'}</a></figcaption>`)});
+const S=[['Collect data','Cameras, satellites, drones, sensors and weather stations gather information.','M8 14h32v24H8zM24 20a6 6 0 1 0 .1 0'],['Analyse','AI analyses images, weather, soil data and crop information.','M6 40h36M10 36V24m10 12V10m10 26V18m10 18V28'],['Identify','It finds patterns, possible diseases, weeds or environmental risks.','M20 6a14 14 0 1 0 .1 0M30 30l12 12'],['Recommend','Farmers receive information to support their own decisions.','M24 6v26m-10-10 10 10 10-10M8 42h32']];
+$('#steps').innerHTML=S.map((s,i)=>`<button aria-pressed="false"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="${s[2]}"/></svg>0${i+1} ${s[0]} ${i<3?'→':''}</button>`).join('');
+const pick=n=>{$$('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',i==n));$('#detail').textContent=S[n][1]};$$('#steps button').forEach((b,i)=>b.onclick=()=>pick(i));pick(0);
+const smallholderPib='https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=1906888&lang=2&reg=48',pib='https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc2026214789901.pdf#page=5',jd='https://www.machinefinder.com/ww/en-US/articles/advancing-weed-control-with-john-deeres-see--spray-technology-13794';
+$('#stats').innerHTML=[[86,'%','of India’s operational holdings were small or marginal (2015–16).','Agriculture Census 2015–16, cited by PIB in 2023',smallholderPib],[5,'M+','acres covered by See & Spray, 2025 season','John Deere, 2025',jd],[31,'M','gallons of herbicide mix saved (nearly), 2025','John Deere, 2025',jd],[66,'','crops supported by NPSS','PIB, February 2026, p. 5',pib],[432,'+','pest species covered by NPSS','PIB, February 2026, p. 5',pib],[10000,'+','extension workers using NPSS','PIB, February 2026, p. 5',pib]].map(s=>`<div><p class="big"><span data-n="${s[0]}">${s[0]}</span>${s[1]}</p><p>${s[2]}</p><p class="m">${s[4]?`<a target="_blank" rel="noopener" href="${s[4]}">${s[3]}</a>`:s[3]}</p></div>`).join('');
+const R=[['PIB India','Press release (PRID 1906888)','',smallholderPib],['John Deere','See & Spray across five million acres in 2025','4 Nov 2025',jd],['John Deere','See & Spray product page','',"https://www.deere.com/en-us/products-solutions/sprayers-and-applicators/see-spray"],['PIB India','National Pest Surveillance System','25 Mar 2025','https://pib.gov.in/PressReleasePage.aspx?PRID=2114896'],['PIB India','AI in agriculture note (NPSS figures)','Feb 2026',pib],['PIB India','Promotion of AI Use in Agriculture and Impact Assessment','24 Jul 2026','https://pib.gov.in/PressReleasePage.aspx?PRID=2289031'],['CropX','Company website','','https://cropx.com/'],['Plantix','Crop diagnosis tool','','https://plantix.net/'],['Fasal','Irrigation tool','','https://fasal.co/'],['Cropin','Crop monitoring platform','','https://www.cropin.com/'],['Agrio','Plant health tool','','https://agrio.app/'],
+...`Intellias|AI in Agriculture: A 2026 Guide for Agricultural Executives|10 Jan 2026|https://intellias.com/artificial-intelligence-in-agriculture/
+Syngenta|Cropwise AI|30 Sep 2024|https://www.syngentagroup.com/newsroom/2024/syngenta-group-adds-cutting-edge-generative-artificial-intelligence-genai-cropwise-0
+McKinsey|From bytes to bushels|10 Jun 2024|https://www.mckinsey.com/industries/agriculture/our-insights/from-bytes-to-bushels-how-gen-ai-can-shape-the-future-of-agriculture
+PIB India|AI Transforming Indian Agriculture|14 Feb 2026|https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227914
+PIB India|Promotion of AI Use in Agriculture and Impact Assessment|24 Jul 2026|https://www.pib.gov.in/PressReleasePage.aspx?PRID=2289031
+IndiaAI|How Artificial Intelligence is Transforming Agriculture|Nov 2024 · search link|https://www.google.com/search?q=site:indiaai.gov.in+how+artificial+intelligence+is+transforming+agriculture
+World Bank|Small AI Transforms Farming in India|Aug 2026|https://www.worldbank.org/en/news/feature/2026/08/27/small-ai-transforms-farming-in-india
+World Economic Forum|Future Farming in India|2025|https://www.weforum.org/publications/future-farming-a-playbook-for-scaling-artificial-intelligence-in-agriculture/
+Cultivation Corridor|John Deere Customers Use See & Spray|2025 · search link|https://www.google.com/search?q=site:cultivationcorridor.org+John+Deere+See+Spray+five+million+acres+2025
+University of Arkansas AAES|Precision Agriculture Research|Mar 2025 · unverified|https://www.uaex.uada.edu/media-resources/news/2025/march/03-10-2025-see-and-spray-research.aspx
+Wiley|Targeted herbicide cost requirements for adoption of See & Spray|Mar 2026|https://acsess.onlinelibrary.wiley.com/doi/full/10.1002/agg2.70324
+Europe PMC|The IoT and AI in Agriculture|2025|https://pmc.ncbi.nlm.nih.gov/articles/PMC12196926/
+Frontiers|Generative AI for rice farming in India|2026|https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2026.1808028/full
+Computers and Electronics in Agriculture|AI ethics and policy|Dec 2025|https://www.sciencedirect.com/science/article/pii/S0168169925010336`.split('\n').map(l=>l.split('|'))];
+$('#refs').innerHTML=R.map((r,i)=>`<details><summary>[${i+1}] ${r[0]}: ${r[1]}</summary><p class="m">${r[2]||'Date not supplied'}<br>${r[3]?`<a target="_blank" rel="noopener" href="${r[3]}">${r[3]}</a>`:'Link not yet added'}</p></details>`).join('');
+const sourceList=$('#source-list');
+R.forEach((r,i)=>{const item=document.createElement('li');item.className='source-entry';
+const title=document.createElement('h3');
+if(r[3]){const link=document.createElement('a');link.href=r[3];link.target='_blank';link.rel='noopener';link.textContent=`[${i+1}] ${r[0]}: ${r[1]}`;title.append(link)}
+else{title.textContent=`[${i+1}] ${r[0]}: ${r[1]}`}
+item.append(title);
+if(r[2]){const date=document.createElement('p');date.className='m';date.textContent=r[2];item.append(date)}
+if(!r[3]){const unavailable=document.createElement('p');unavailable.textContent='Source link not available';item.append(unavailable)}
+sourceList.append(item)});
+$('#show-sources').onclick=()=>$('#source-dialog').showModal();
+$('#rt').textContent=Math.ceil($('#story').innerText.split(/\s+/).length/200);
+$('#toc').innerHTML=$$('[data-t]').map(s=>`<a href="#${s.id}">${s.dataset.t}</a>`).join(' &nbsp;/&nbsp; ');
+const root=document.documentElement,set=t=>{root.dataset.theme=t;try{localStorage.th=t}catch(e){}};
+let th;try{th=localStorage.th}catch(e){}set(th||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+$('#theme').onclick=()=>set(root.dataset.theme=='dark'?'light':'dark');
+const nl=$('#nl'),mn=$('#menu'),menu=o=>{nl.classList.toggle('open',o);mn.setAttribute('aria-expanded',o)};mn.onclick=()=>menu(!nl.classList.contains('open'));nl.onclick=e=>{if(e.target.closest('a'))menu(false)};
+const scroll=()=>{const h=root.scrollHeight-innerHeight;$('#bar').style.width=scrollY/h*100+'%';$('#top').style.display=scrollY>700?'block':'none';
+let cur='';$$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<160)cur=s.id});const k=cur=='sources'||cur=='about'?cur:cur&&cur!='contents'?'intro':'';
+$$('#nl a').forEach(a=>a.classList.toggle('on',a.hash=='#'+k));$$('#toc a').forEach(a=>a.style.fontWeight=a.hash=='#'+cur?'bold':'')};addEventListener('scroll',scroll,{passive:true});scroll();
+$('#top').onclick=()=>scrollTo({top:0});
+$('#copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(location.href)}catch(e){const t=document.createElement('textarea');t.value=location.href;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}$('#msg').textContent=ok?'Link copied':'Copy the address from your browser bar'};
+const lb=$('#lb');let all=[],n=0;
+const show=k=>{n=(k+all.length)%all.length;lb.querySelector('img').src=all[n].src;lb.querySelector('img').alt=lb.querySelector('p').textContent=all[n].alt};
+const open=e=>{if(e.target.matches('[data-img] img')){all=$$('[data-img] img');show(all.indexOf(e.target));lb.showModal()}};
+document.addEventListener('click',open);document.addEventListener('keydown',e=>{if(lb.open){if(e.key=='ArrowLeft')show(n-1);if(e.key=='ArrowRight')show(n+1)}else if(e.key=='Enter')open(e)});
+$('header').addEventListener('click',e=>{const i=$('header img');if(i&&!e.target.closest('a,img')){all=$$('[data-img] img');show(0);lb.showModal()}});
+$('#pv').onclick=()=>show(n-1);$('#nx').onclick=()=>show(n+1);$('#cl').onclick=()=>lb.close();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');
+const c=e.target.querySelector('[data-n]');if(c&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const v=+c.dataset.n,t0=performance.now(),f=t=>{const p=Math.min((t-t0)/1200,1);c.textContent=Math.round(v*p).toLocaleString('en-IN');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.1});
+$$('.use,.stats>div,h2').forEach(x=>{x.classList.add('rv');io.observe(x)})}
+$('#disclaimer').showModal();
+</script></body></html>
